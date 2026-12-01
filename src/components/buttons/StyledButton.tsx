@@ -1,14 +1,15 @@
 import React from 'react';
 
-type StyledButtonProps = {
+type StyledButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   children: React.ReactNode;
 };
 
 const StyledButton = React.forwardRef<HTMLButtonElement, StyledButtonProps>(
-  ({ children }, ref) => {
+  ({ children, ...rest }, ref) => {
     return (
       <button
         ref={ref}
+        {...rest}
         className="group relative inline-flex cursor-pointer items-center justify-start overflow-hidden rounded-sm bg-gray-100 py-3 pl-4 pr-12 font-semibold text-orange-400 transition-all duration-150 ease-in-out hover:pl-10 hover:pr-6"
       >
         <span className="absolute bottom-0 left-0 h-1 w-full bg-orange-400 transition-all duration-150 ease-in-out group-hover:h-full"></span>

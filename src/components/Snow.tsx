@@ -27,7 +27,12 @@ const SNOW_GROUPS: IconGroup[] = [
       'doodle-icons:snowflake',
       'game-icons:snowflake-2',
     ],
-    colors: ['text-slate-400', 'text-slate-500', 'text-sky-300', 'text-blue-400'],
+    colors: [
+      'text-slate-400',
+      'text-slate-500',
+      'text-sky-300',
+      'text-blue-400',
+    ],
     weight: 0.88,
     spin: 1,
     opacity: [0.4, 0.8],
@@ -72,8 +77,11 @@ const getSeasonGroups = (date: Date): IconGroup[] | null => {
 // November shifts from leaves to snow: all leaves on the 1st, all snow by the
 // last day, so it hands over to December without a jump
 const getNovemberGroups = (date: Date): IconGroup[] => {
-  const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0)
-    .getDate();
+  const daysInMonth = new Date(
+    date.getFullYear(),
+    date.getMonth() + 1,
+    0,
+  ).getDate();
   // 0 on the 1st, 1 on the last day
   const snowShare = (date.getDate() - 1) / (daysInMonth - 1);
 

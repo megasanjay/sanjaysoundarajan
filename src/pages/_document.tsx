@@ -53,10 +53,9 @@ class MyDocument extends Document {
           <meta name="author" content="Sanjay Soundarajan" />
           <meta property="og:type" content="website" />
           <script
-            async
             defer
-            data-website-id="755919fb-f6aa-4bd2-aa7a-15420fd3e4d1"
             src="https://umami.sanjaysoundarajan.dev/mushroom"
+            data-website-id="8f3a2e9d-6a50-4938-b8bc-07c16cbe89e8"
           />
 
           <script async src="https://tally.so/widgets/embed.js"></script>

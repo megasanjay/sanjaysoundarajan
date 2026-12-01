@@ -48,7 +48,10 @@ export default function Publications() {
 
             <div className="mb-4 mt-4 text-sky-500 flex flex-wrap items-center gap-4">
               <StyledLink href="https://orcid.org/0000-0003-2829-8032">
-                <StyledButton>
+                <StyledButton
+                  data-umami-event="Publications - profile button"
+                  data-umami-event-profile="ORCID"
+                >
                   <div className="flex items-center space-x-2 py-1">
                     <Icon icon="academicons:orcid" width="20" height="20" />
                     <span className="text-base">View my ORCID profile</span>
@@ -57,7 +60,10 @@ export default function Publications() {
               </StyledLink>
 
               <StyledLink href="https://scholar.google.com/citations?user=4_FJnd8AAAAJ&hl=en">
-                <StyledButton>
+                <StyledButton
+                  data-umami-event="Publications - profile button"
+                  data-umami-event-profile="Google Scholar"
+                >
                   <div className="flex items-center space-x-2 py-1">
                     <Icon
                       icon="simple-icons:googlescholar"
@@ -72,7 +78,10 @@ export default function Publications() {
               </StyledLink>
 
               <StyledLink href="https://www.researchgate.net/profile/Sanjay-Soundarajan">
-                <StyledButton>
+                <StyledButton
+                  data-umami-event="Publications - profile button"
+                  data-umami-event-profile="ResearchGate"
+                >
                   <div className="flex items-center space-x-2 py-1">
                     <Icon
                       icon="simple-icons:researchgate"
@@ -87,7 +96,10 @@ export default function Publications() {
               </StyledLink>
 
               <StyledLink href="https://scholardata.io/users/01KRZ0JMQ068Y8X0ZN2KTA102Z">
-                <StyledButton>
+                <StyledButton
+                  data-umami-event="Publications - profile button"
+                  data-umami-event-profile="Scholar Data"
+                >
                   <div className="flex items-center space-x-2 py-1">
                     <Icon
                       icon="mdi:database-search-outline"

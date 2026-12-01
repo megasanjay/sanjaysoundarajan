@@ -21,9 +21,7 @@ export default function About() {
             </h1>
 
             <div>
-              <p className="mt-4 font-medium">
-                Hello! வணக்கம்! ආයුබෝවන්! Hola!
-              </p>
+              <p className="mt-4 font-medium">Hello! வணக்கம்! ආයුබෝවන්! Hola!</p>
 
               <p className="mt-4">
                 I&apos;m a web developer who loves wearing many software
@@ -60,13 +58,26 @@ export default function About() {
               <p className="mt-4">
                 At the moment, I create apps with Electron, Vue, Nuxt, Next.js,
                 and Python. Check out some of the things I&apos;ve{' '}
-                <StyledLink href="/projects"> worked </StyledLink> on.
+                <StyledLink
+                  href="/projects"
+                  data-umami-event="About - projects link"
+                >
+                  {' '}
+                  worked{' '}
+                </StyledLink>{' '}
+                on.
               </p>
 
               <p className="mt-4">
                 If you would like to see some of the publications that I&apos;ve
                 authored or been a part of, checkout the
-                <StyledLink href="/publications"> publications </StyledLink>
+                <StyledLink
+                  href="/publications"
+                  data-umami-event="About - publications link"
+                >
+                  {' '}
+                  publications{' '}
+                </StyledLink>
                 section. I am very much a proponent of open access, so if you
                 are interested in reading my works, please reach out to me at{' '}
                 <StyledLink
@@ -87,9 +98,9 @@ export default function About() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <div data-umami-event="View resume - form button">
+              <div>
                 <StyledLink href="/resume/SanjaySoundarajan-Resume.pdf">
-                  <StyledButton>
+                  <StyledButton data-umami-event="View resume - form button">
                     <div className="flex items-center space-x-2 text-base">
                       <Icon icon="mdi:resume" width="20" height="20" />
 
@@ -105,9 +116,8 @@ export default function About() {
                 data-tally-overlay="1"
                 data-tally-emoji-text="👋"
                 data-tally-emoji-animation="wave"
-                data-umami-event="Contact me - form button"
               >
-                <StyledButton>
+                <StyledButton data-umami-event="Contact me - form button">
                   <div className="flex items-center space-x-2 text-base">
                     <Icon icon="mdi:email-edit" width="20" height="20" />
 

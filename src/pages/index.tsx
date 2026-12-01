@@ -38,7 +38,7 @@ export default function Home() {
             <div className="mt-4">
               <Link href="/about" passHref>
                 <div className="mt-4">
-                  <StyledButton>
+                  <StyledButton data-umami-event="Home - About Me button">
                     <div className="flex items-center space-x-2">
                       <Icon icon="ri:user-5-fill" width="20" height="20" />
                       <span>About Me</span>

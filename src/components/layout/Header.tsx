@@ -50,7 +50,7 @@ export default function Header() {
       className={`${onTop ? 'bg-white/40' : 'shadow-xs bg-white'} sticky top-0 z-10 transition-all`}
     >
       <div className="relative mx-auto flex h-14 max-w-screen-lg items-center justify-between">
-        <Link href="/" passHref>
+        <Link href="/" passHref data-umami-event="Nav - Home">
           <span className="cursor-pointer pl-4 text-base font-bold hover:text-orange-400 lowercase">
             Home
           </span>
@@ -66,7 +66,12 @@ export default function Header() {
             <ul className="hidden items-center justify-between space-x-4 md:flex">
               {navigationBarLinks.map(({ href, label }) => (
                 <li key={`${href}${label}`}>
-                  <Link href={href} passHref>
+                  <Link
+                    href={href}
+                    passHref
+                    data-umami-event="Nav link"
+                    data-umami-event-label={label}
+                  >
                     <span
                       className={`cursor-pointer text-base font-medium transition-all hover:text-orange-400 lowercase ${
                         routerPathNameArray.includes(href.replace('/', ''))
@@ -81,12 +86,15 @@ export default function Header() {
               ))}
             </ul>
 
-            <div
+            <button
+              type="button"
+              aria-label="Open menu"
               className="flex cursor-pointer items-center justify-center rounded-lg p-2 transition-all hover:bg-slate-100 hover:text-orange-500 md:hidden"
               onClick={() => setIsOpen((isOpen) => !isOpen)}
+              data-umami-event="Mobile menu - open"
             >
               <Icon icon="bytesize:menu" width="25" height="25" />
-            </div>
+            </button>
 
             <div className="mx-4  w-[2px] bg-slate-400" aria-hidden></div>
 
@@ -138,16 +146,24 @@ export default function Header() {
             className="fixed right-0 top-0 z-20"
           >
             <ul className="flex h-screen w-auto flex-col  border-l-2 bg-white px-2 text-right">
-              <div
+              <button
+                type="button"
+                aria-label="Close menu"
                 className="mb-2 mr-2 mt-1 flex cursor-pointer items-center justify-end pt-2 transition-all hover:text-orange-500"
                 onClick={() => setIsOpen((isOpen) => !isOpen)}
-                role="button"
+                data-umami-event="Mobile menu - close"
               >
                 <Icon icon="ci:close-big" width={25} height={25} />
-              </div>
+              </button>
 
               {navigationBarLinks.map(({ href, label }) => (
-                <Link href={href} passHref key={`${href}${label}`}>
+                <Link
+                  href={href}
+                  passHref
+                  key={`${href}${label}`}
+                  data-umami-event="Mobile nav link"
+                  data-umami-event-label={label}
+                >
                   <motion.li
                     className={`cursor-pointer rounded-md px-3 py-2 text-base transition-all lowercase hover:bg-slate-100  hover:text-orange-400 ${
                       routerPathNameArray.includes(href.replace('/', ''))

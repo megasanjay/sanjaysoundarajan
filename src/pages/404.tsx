@@ -30,7 +30,9 @@ export default function NotFoundPage() {
             </p>
             <Link href="/" passHref>
               <div className="mt-8">
-                <StyledButton>Take me back to the home page</StyledButton>
+                <StyledButton data-umami-event="404 - Back to home button">
+                  Take me back to the home page
+                </StyledButton>
               </div>
             </Link>
           </div>

@@ -58,5 +58,15 @@
     "badges": [
       "https://img.shields.io/github/stars/megasanjay/electron-vue3-flask.svg?style=flat-square"
     ]
+  },
+  {
+    "title": "Nuxt Starter",
+    "id": "nuxt-starter",
+    "description": "Nuxt Starter is the template we use to scaffold new projects at the FAIR Data Innovations Hub. It comes set up with Nuxt 4, Nuxt UI and Tailwind CSS v4, with PostgreSQL accessed through both Prisma and Kysely, session-based auth with argon2 password hashing, and a strict ESLint and Prettier config.\n\nIt also ships with a Dockerfile and a Kamal deploy workflow for GitHub Actions that runs database migrations when the container starts.",
+    "tech": ["nuxt", "nuxtui", "ts", "tailwind", "prisma", "kysely", "postgresql"],
+    "github": "https://github.com/fairdataihub/nuxt-starter",
+    "badges": [
+      "https://img.shields.io/github/stars/fairdataihub/nuxt-starter.svg?style=flat-square"
+    ]
   }
 ]

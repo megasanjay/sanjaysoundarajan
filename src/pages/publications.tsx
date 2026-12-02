@@ -50,9 +50,9 @@ export default function Publications() {
       </Head>
 
       <main>
-        <section className="mx-auto flex w-full max-w-screen-lg flex-col px-3 pb-32 pt-10 md:pt-20">
-          <div className="flex flex-col items-start justify-center px-4 text-left text-xl text-slate-800">
-            <h1 className="mb-4 mt-4 text-5xl font-bold tracking-tight">
+        <section className="mx-auto flex w-full max-w-5xl flex-col px-3 pb-32 pt-10 md:pt-20">
+          <div className="flex flex-col items-start justify-center px-4 text-left text-xl text-slate-700">
+            <h1 className="mb-4 mt-4 text-5xl font-bold tracking-tight text-slate-900 md:text-6xl">
               Publications & Research
             </h1>
 
@@ -125,12 +125,12 @@ export default function Publications() {
 
                   {publication.doi && (
                     <p className="mt-2 text-sm text-slate-600">
-                      <span className="mr-2 font-mono uppercase tracking-wider text-slate-500">
+                      <span className="mr-2 font-display font-semibold uppercase tracking-wider text-slate-500">
                         DOI
                       </span>
                       <StyledLink
                         href={publication.url}
-                        className="break-all font-mono"
+                        className="break-all"
                         data-umami-event="Publications"
                         data-umami-event-type="DOI link"
                         data-umami-event-id={publication.id}
@@ -144,7 +144,7 @@ export default function Publications() {
                     {publication.abstract && (
                       <details className="group text-base">
                         <summary
-                          className="w-fit cursor-pointer rounded-sm font-medium text-slate-700 hover:text-orange-700"
+                          className="w-fit cursor-pointer rounded-sm font-medium text-slate-700 hover:text-orange-600"
                           data-umami-event="Publications"
                           data-umami-event-type="Expand abstract"
                           data-umami-event-id={publication.id}
@@ -160,14 +160,14 @@ export default function Publications() {
                     {publication.citation && (
                       <details className="text-base">
                         <summary
-                          className="w-fit cursor-pointer rounded-sm font-medium text-slate-700 hover:text-orange-700"
+                          className="w-fit cursor-pointer rounded-sm font-medium text-slate-700 hover:text-orange-600"
                           data-umami-event="Publications"
                           data-umami-event-type="Expand citation"
                           data-umami-event-id={publication.id}
                         >
                           Citation
                         </summary>
-                        <p className="mt-2 max-w-3xl break-words border-l-2 border-orange-300 pl-4 font-mono text-sm leading-relaxed text-slate-700">
+                        <p className="mt-2 max-w-3xl wrap-break-word border-l-2 border-orange-300 pl-4 text-sm leading-relaxed text-slate-700">
                           {publication.citation}
                         </p>
                       </details>

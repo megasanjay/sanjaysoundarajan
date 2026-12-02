@@ -3,7 +3,7 @@
     "title": "Kato",
     "id": "kato",
     "image": "/images/projects/kato.png",
-    "description": "Kato is a calm, free new tab page with a new wallpaper every day. Alongside a clock and a daily affirmation, signed-in users get a small set of productivity tools: todos, habit tracking, notes, a Pomodoro timer, countdowns and their own RSS feeds. It is built with Nuxt 4 and Nuxt UI on top of PostgreSQL, using Prisma for the schema and Kysely for queries. Accounts use username and password login with optional authenticator-app (TOTP) two-factor codes, and scheduled scripts generate the daily wallpapers, affirmations and RSS refreshes.",
+    "description": "Kato is a calm, free new tab page with a new wallpaper every day.\n\nAlongside a clock and a daily affirmation, signed-in users get a small set of productivity tools: todos, habit tracking, notes, a Pomodoro timer, countdowns and their own RSS feeds.\n\nIt is built with Nuxt 4 and Nuxt UI on top of PostgreSQL, using Prisma for the schema and Kysely for queries. Accounts use username and password login with optional authenticator-app (TOTP) two-factor codes.",
     "tech": [
       "nuxt",
       "vue3",
@@ -22,7 +22,7 @@
     "title": "Scholar Data",
     "id": "scholardata",
     "image": "/images/projects/scholardata.png",
-    "description": "Scholar Data won first place in the NIH Data Sharing Index (S-index) Challenge. It is a platform inspired by Google Scholar that lets researchers measure and showcase the impact of the data they share. Each dataset earns a Dataset Index that combines its FAIR score, citations and mentions, and a researcher's S-index adds these up into one score. Researchers can create a profile, claim their datasets from an index of over 70 million, and browse profiles of authors and organizations. The web app is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with Meilisearch for search and Redis for caching. It is fed by Python pipelines that collect dataset metadata, run FAIR assessments at scale and classify each dataset's research field.",
+    "description": "Scholar Data won first place in the NIH Data Sharing Index (S-index) Challenge. It is a platform inspired by Google Scholar that lets researchers measure and showcase the impact of the data they share.\n\nEach dataset earns a Dataset Index that combines its FAIR score, citations and mentions, and a researcher's S-index adds these up into one score. Researchers can create a profile, claim their datasets from an index of over 70 million, and browse profiles of authors and organizations.\n\nThe web app is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with Meilisearch for search and Redis for caching. It is fed by Python pipelines that collect dataset metadata, run FAIR assessments at scale and classify each dataset's research field.",
     "tech": [
       "nuxt",
       "vue3",
@@ -41,7 +41,7 @@
     "title": "Envision Portal",
     "id": "envision-portal",
     "image": "/images/projects/envision-portal.png",
-    "description": "The Envision Portal is a cloud-based, open-source platform for preparing, sharing and finding eye imaging data. Contributors use guided workflows to upload files, validate them against the data standard, de-identify them, fill in dataset and study metadata and a healthsheet, invite collaborators and publish versioned releases with changelogs. Researchers can search a registry of eye imaging datasets, including ones hosted elsewhere, and request public or controlled access, while dataset owners review those requests from their dashboard. It is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with files stored in Azure Data Lake Storage.",
+    "description": "The Envision Portal is a cloud-based, open-source platform for preparing, sharing and finding eye imaging data.\n\nContributors use guided workflows to upload files, validate them against the data standard, de-identify them, fill in dataset and study metadata and a healthsheet, invite collaborators and publish versioned releases with changelogs. Researchers can search a registry of eye imaging datasets, including ones hosted elsewhere, and request public or controlled access, while dataset owners review those requests from their dashboard.\n\nIt is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with files stored in Azure Data Lake Storage.",
     "tech": [
       "nuxt",
       "vue3",
@@ -76,7 +76,7 @@
     "title": "Album Cropper",
     "id": "album-image-cropper",
     "image": "/images/projects/album-image-cropper.png",
-    "description": "Album Cropper is a browser-only app for cropping photos to an exact aspect ratio, one at a time or a whole album at once. The image tools on macOS and Linux make fixed-ratio cropping a chore, so this does one job well: a crop overlay with a rule-of-thirds grid, ratio presets from square to 16:9 with per-photo orientation, rotation and keyboard shortcuts for everything. Photos, including HEIC, are decoded and cropped entirely on your device and exported at full resolution in their original format. There's no server, no account and no analytics, and the static Nuxt site makes no third-party requests.",
+    "description": "Album Cropper is a browser-only app for cropping photos to an exact aspect ratio, one at a time or a whole album at once.\n\nThe image tools on macOS and Linux make fixed-ratio cropping a chore, so this does one job well: a crop overlay with a rule-of-thirds grid, ratio presets from square to 16:9 with per-photo orientation, rotation and keyboard shortcuts for everything.\n\nPhotos, including HEIC, are decoded and cropped entirely on your device and exported at full resolution in their original format. There's no server, no account and no analytics, and the static Nuxt site makes no third-party requests.",
     "tech": [
       "nuxt",
       "vue3",
@@ -91,7 +91,7 @@
     "title": "sjy.so",
     "id": "sjy-so-links",
     "image": "/images/projects/sjy-so-links.png",
-    "description": "sjy.so is my personal link shortener (maybe open to users in the future) for my apps and repos. Short links redirect in a Nuxt server middleware before anything renders, and each redirect records a click with its referrer, country and a salted hash of the visitor's IP, so unique visitors can be counted without storing raw IPs. A logged-in admin page handles creating, editing, disabling and deleting links and shows click stats for each one. It is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with argon2-hashed passwords and server-side sessions for accounts.",
+    "description": "sjy.so is my personal link shortener (maybe open to users in the future) for my apps and repos.\n\nShort links redirect in a Nuxt server middleware before anything renders.\n\nIt is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with argon2-hashed passwords and server-side sessions for accounts.",
     "tech": [
       "nuxt",
       "vue3",
@@ -109,7 +109,7 @@
     "title": "FAIRshare",
     "id": "fairshare",
     "image": "/images/projects/fairshare.png",
-    "description": "FAIRshare is an application created to help researchers submit datasets and other releated research data while complying with the relevant FAIR data standards. It uses a Vue 3 and Tailwind CSS based frontend within an Electron container to handle the user facing portion of the application. The backend is handled by a custom Flask instance that is shipped within the application. Google Analytics is used to track the usage of the application.",
+    "description": "FAIRshare is an application created to help researchers submit datasets and other releated research data while complying with the relevant FAIR data standards.\n\nIt uses a Vue 3 and Tailwind CSS based frontend within an Electron container to handle the user facing portion of the application. The backend is handled by a custom Flask instance that is shipped within the application. Google Analytics is used to track the usage of the application.",
     "tech": [
       "vue3",
       "flask",

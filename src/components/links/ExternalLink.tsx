@@ -12,7 +12,7 @@ const ExternalLink = React.forwardRef<HTMLAnchorElement, ExternalLinkProps>(
       <a
         ref={ref}
         href={href}
-        className={`${className ?? ''} text-orange-700 underline decoration-orange-300 decoration-2 underline-offset-4 motion-safe:transition-colors hover:text-orange-800 hover:decoration-orange-700`}
+        className={`${className ?? ''} text-orange-600 underline decoration-orange-300 decoration-2 underline-offset-4 motion-safe:transition-colors hover:text-orange-700 hover:decoration-orange-600`}
         target="_blank"
         rel="noopener noreferrer"
         {...rest}

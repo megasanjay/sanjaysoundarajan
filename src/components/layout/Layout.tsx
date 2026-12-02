@@ -12,7 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="relative h-full">
       <a
         href="#content"
-        className="sr-only z-50 rounded-sm bg-white px-4 py-2 font-semibold text-orange-800 focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+        className="sr-only z-50 rounded-sm bg-white px-4 py-2 font-semibold text-orange-700 focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
       >
         Skip to content
       </a>

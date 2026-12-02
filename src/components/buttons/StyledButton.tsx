@@ -14,7 +14,7 @@ type AsLink = BaseProps &
 type StyledButtonProps = AsButton | AsLink;
 
 const classes =
-  'group relative inline-flex cursor-pointer items-center justify-start overflow-hidden rounded-sm bg-slate-100 py-3 pl-4 pr-12 font-semibold text-orange-800 motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-in-out hover:pl-10 hover:pr-6 focus-visible:pl-10 focus-visible:pr-6';
+  'group relative inline-flex cursor-pointer items-center justify-start overflow-hidden rounded-sm bg-slate-100 py-3 pl-4 pr-12 font-semibold text-orange-700 motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-in-out hover:pl-10 hover:pr-6 focus-visible:pl-10 focus-visible:pr-6';
 
 const Arrow = () => (
   <svg
@@ -38,11 +38,11 @@ const Inner = ({ children }: BaseProps) => (
   <>
     <span
       aria-hidden="true"
-      className="absolute bottom-0 left-0 h-1 w-full bg-orange-700 motion-safe:transition-all motion-safe:duration-150 group-hover:h-full group-focus-visible:h-full"
+      className="absolute bottom-0 left-0 h-1 w-full bg-orange-600 motion-safe:transition-all motion-safe:duration-150 group-hover:h-full group-focus-visible:h-full"
     />
     <span
       aria-hidden="true"
-      className="absolute right-0 pr-4 text-orange-700 motion-safe:duration-200 group-hover:translate-x-12 group-focus-visible:translate-x-12"
+      className="absolute right-0 pr-4 text-orange-600 motion-safe:duration-200 group-hover:translate-x-12 group-focus-visible:translate-x-12"
     >
       <Arrow />
     </span>

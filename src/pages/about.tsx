@@ -15,8 +15,8 @@ export default function About() {
 
       <main className="min-h-[calc(100vh-56px)] h-full">
         <section className="mx-auto flex h-full w-full max-w-5xl flex-col px-3 pb-32 pt-10 md:pt-20">
-          <div className="flex flex-col items-start justify-center px-4 text-left text-xl leading-relaxed text-slate-800">
-            <h1 className="mb-4 mt-4 text-5xl font-bold tracking-tight">
+          <div className="flex flex-col items-start justify-center px-4 text-left text-xl leading-relaxed text-slate-700">
+            <h1 className="mb-4 mt-4 text-5xl font-bold tracking-tight text-slate-900 md:text-6xl">
               About me
             </h1>
 

@@ -19,6 +19,7 @@ const bodyFont = Atkinson_Hyperlegible_Next({
 // Headings: a characterful grotesque with optical sizing.
 const displayFont = Bricolage_Grotesque({
   subsets: ['latin'],
+  axes: ['opsz'],
   display: 'swap',
   variable: '--nf-display',
 });

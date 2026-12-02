@@ -35,7 +35,7 @@ const socialLinks = [
 ];
 
 const linkBase =
-  'rounded-sm text-base font-medium lowercase motion-safe:transition-colors hover:text-orange-700';
+  'rounded-sm font-display text-base font-medium lowercase motion-safe:transition-colors hover:text-orange-600';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -110,7 +110,7 @@ export default function Header() {
                   <Link
                     href={href}
                     className={`${linkBase} ${
-                      isCurrent(href) ? 'text-orange-700' : ''
+                      isCurrent(href) ? 'text-orange-600' : ''
                     }`}
                     aria-current={isCurrent(href) ? 'page' : undefined}
                     data-umami-event="Nav link"
@@ -129,7 +129,7 @@ export default function Header() {
             aria-label="Open menu"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            className="flex items-center justify-center rounded-sm p-2 hover:bg-slate-100 hover:text-orange-700 md:hidden"
+            className="flex items-center justify-center rounded-sm p-2 hover:bg-slate-100 hover:text-orange-600 md:hidden"
             onClick={() => setIsOpen(true)}
             data-umami-event="Mobile menu - open"
           >
@@ -146,7 +146,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} (opens in a new tab)`}
-                  className="mx-1 flex items-center rounded-sm p-1 motion-safe:transition-colors hover:text-orange-700"
+                  className="mx-1 flex items-center rounded-sm p-1 motion-safe:transition-colors hover:text-orange-600"
                   data-umami-event={event}
                 >
                   <Icon icon={icon} width="25" height="25" aria-hidden />
@@ -169,7 +169,7 @@ export default function Header() {
               ref={closeButtonRef}
               type="button"
               aria-label="Close menu"
-              className="mb-2 ml-auto mr-2 mt-3 flex items-center rounded-sm p-1 hover:text-orange-700"
+              className="mb-2 ml-auto mr-2 mt-3 flex items-center rounded-sm p-1 hover:text-orange-600"
               onClick={closeMenu}
               data-umami-event="Mobile menu - close"
             >
@@ -182,7 +182,7 @@ export default function Header() {
                   <Link
                     href={href}
                     className={`block px-3 py-2 hover:bg-slate-100 ${linkBase} ${
-                      isCurrent(href) ? 'text-orange-700' : ''
+                      isCurrent(href) ? 'text-orange-600' : ''
                     }`}
                     aria-current={isCurrent(href) ? 'page' : undefined}
                     onClick={() => setIsOpen(false)}

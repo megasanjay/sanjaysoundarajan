@@ -19,6 +19,15 @@
     "url": "https://kato.day"
   },
   {
+    "title": "Album Cropper",
+    "id": "album-image-cropper",
+    "image": "/images/projects/album-image-cropper.png",
+    "description": "Album Cropper is a browser-only app for cropping photos to an exact aspect ratio, one at a time or a whole album at once. The image tools on macOS and Linux make fixed-ratio cropping a chore, so this does one job well: a crop overlay with a rule-of-thirds grid, ratio presets from square to 16:9 with per-photo orientation, rotation and keyboard shortcuts for everything. Photos, including HEIC, are decoded and cropped entirely on your device and exported at full resolution in their original format. There's no server, no account and no analytics, and the static Nuxt site makes no third-party requests.",
+    "tech": ["nuxt", "vue3", "ts", "nuxtui", "tailwind"],
+    "github": "https://github.com/megasanjay/album-image-cropper",
+    "url": "https://crop.sanjaysoundarajan.dev"
+  },
+  {
     "title": "FAIRshare",
     "id": "fairshare",
     "image": "/images/projects/fairshare.png",

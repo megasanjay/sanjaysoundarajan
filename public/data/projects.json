@@ -3,18 +3,17 @@
     "title": "Kato",
     "id": "kato",
     "image": "/images/projects/kato.png",
-    "description": "Kato is a free and evolving alternative to the Momentum app. It replaces the default new tab page with a visually pleasing dashboard. It offers a clean and intuitive design, featuring a daily inspirational quote, a to-do list, and a weather widget. As a work in progress, it strives to continually improve and refine its features based on user feedback and evolving needs. Stay tuned for updates as Kato evolves into a robust productivity tool.",
+    "description": "Kato is a calm, free new tab page with a new wallpaper every day. Alongside a clock and a daily affirmation, signed-in users get a small set of productivity tools: todos, habit tracking, notes, a Pomodoro timer, countdowns and their own RSS feeds. It is built with Nuxt 4 and Nuxt UI on top of PostgreSQL, using Prisma for the schema and Kysely for queries. Accounts use username and password login with optional authenticator-app (TOTP) two-factor codes, and scheduled scripts generate the daily wallpapers, affirmations and RSS refreshes.",
     "tech": [
       "nuxt",
       "vue3",
       "ts",
+      "nuxtui",
       "tailwind",
-      "naiveui",
-      "vite",
-      "supabase",
       "prisma",
-      "zod",
-      "postgresql"
+      "kysely",
+      "postgresql",
+      "zod"
     ],
     "github": "https://github.com/megasanjay/kato",
     "url": "https://kato.day"

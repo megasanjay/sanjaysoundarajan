@@ -104,6 +104,14 @@ const data: DataType = {
     icon: 'logos:zod',
     title: 'Zod',
   },
+  nuxtui: {
+    icon: 'thesvg-color:nuxt-ui-light',
+    title: 'Nuxt UI',
+  },
+  kysely: {
+    icon: 'vscode-icons:file-type-kysely',
+    title: 'Kysely',
+  },
 };
 
 const variants = {

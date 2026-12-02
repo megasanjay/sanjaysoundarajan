@@ -169,6 +169,20 @@
     "url": "https://aireadi.org"
   },
   {
+    "title": "Kalai",
+    "id": "kalai",
+    "image": "/images/projects/kalai.png",
+    "description": "Kalai is a thumbnail generation service that creates branded social media preview images for FAIR Data Innovations Hub projects. Instead of designing a thumbnail by hand for every page, our apps call a single API endpoint with a title and description and get back a consistent, on-brand Open Graph image.\n\nIt is built with Next.js and Vercel's OG image generation running on edge functions, and has a small web interface for previewing, copying and downloading thumbnails.",
+    "tech": [
+      "nextjs",
+      "react",
+      "ts",
+      "tailwind"
+    ],
+    "github": "https://github.com/fairdataihub/kalai",
+    "url": "https://kalai.fairdataihub.org/"
+  },
+  {
     "title": "SPARClink",
     "id": "sparclink",
     "image": "/images/projects/sparclink.png",

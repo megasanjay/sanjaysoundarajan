@@ -19,13 +19,91 @@
     "url": "https://kato.day"
   },
   {
+    "title": "Scholar Data",
+    "id": "scholardata",
+    "image": "/images/projects/scholardata.png",
+    "description": "Scholar Data won first place in the NIH Data Sharing Index (S-index) Challenge. It is a platform inspired by Google Scholar that lets researchers measure and showcase the impact of the data they share. Each dataset earns a Dataset Index that combines its FAIR score, citations and mentions, and a researcher's S-index adds these up into one score. Researchers can create a profile, claim their datasets from an index of over 70 million, and browse profiles of authors and organizations. The web app is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with Meilisearch for search and Redis for caching. It is fed by Python pipelines that collect dataset metadata, run FAIR assessments at scale and classify each dataset's research field.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind",
+      "prisma",
+      "postgresql",
+      "zod",
+      "python"
+    ],
+    "github": "https://github.com/data-S-index",
+    "url": "https://scholardata.io"
+  },
+  {
+    "title": "Envision Portal",
+    "id": "envision-portal",
+    "image": "/images/projects/envision-portal.png",
+    "description": "The Envision Portal is a cloud-based, open-source platform for preparing, sharing and finding eye imaging data. Contributors use guided workflows to upload files, validate them against the data standard, de-identify them, fill in dataset and study metadata and a healthsheet, invite collaborators and publish versioned releases with changelogs. Researchers can search a registry of eye imaging datasets, including ones hosted elsewhere, and request public or controlled access, while dataset owners review those requests from their dashboard. It is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with files stored in Azure Data Lake Storage.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind",
+      "prisma",
+      "postgresql",
+      "zod"
+    ],
+    "github": "https://github.com/EyeACT/envision-portal",
+    "url": "https://envisionportal.org"
+  },
+  {
+    "title": "FAIRhub",
+    "id": "fairhub",
+    "image": "/images/projects/fairhub.png",
+    "description": "FAIRhub is the data portal where researchers find and access FAIR, AI-ready clinical research datasets, and it is the home of the AI-READI flagship dataset of type 2 diabetes. Each dataset page shows its versions, metadata, generated citations and view and download counts. The portal is built with Nuxt, Naive UI and Tailwind CSS on PostgreSQL through Prisma.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "naiveui",
+      "tailwind",
+      "prisma",
+      "postgresql"
+    ],
+    "github": "https://github.com/AI-READI/fairhub-portal",
+    "url": "https://fairhub.io"
+  },
+  {
     "title": "Album Cropper",
     "id": "album-image-cropper",
     "image": "/images/projects/album-image-cropper.png",
     "description": "Album Cropper is a browser-only app for cropping photos to an exact aspect ratio, one at a time or a whole album at once. The image tools on macOS and Linux make fixed-ratio cropping a chore, so this does one job well: a crop overlay with a rule-of-thirds grid, ratio presets from square to 16:9 with per-photo orientation, rotation and keyboard shortcuts for everything. Photos, including HEIC, are decoded and cropped entirely on your device and exported at full resolution in their original format. There's no server, no account and no analytics, and the static Nuxt site makes no third-party requests.",
-    "tech": ["nuxt", "vue3", "ts", "nuxtui", "tailwind"],
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind"
+    ],
     "github": "https://github.com/megasanjay/album-image-cropper",
     "url": "https://crop.sanjaysoundarajan.dev"
+  },
+  {
+    "title": "sjy.so",
+    "id": "sjy-so-links",
+    "image": "/images/projects/sjy-so-links.png",
+    "description": "sjy.so is my personal link shortener (maybe open to users in the future) for my apps and repos. Short links redirect in a Nuxt server middleware before anything renders, and each redirect records a click with its referrer, country and a salted hash of the visitor's IP, so unique visitors can be counted without storing raw IPs. A logged-in admin page handles creating, editing, disabling and deleting links and shows click stats for each one. It is built with Nuxt 4 and Nuxt UI on PostgreSQL through Prisma, with argon2-hashed passwords and server-side sessions for accounts.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind",
+      "prisma",
+      "postgresql",
+      "zod"
+    ],
+    "github": "https://github.com/megasanjay/sjy-so-links",
+    "url": "https://sjy.so/links"
   },
   {
     "title": "FAIRshare",
@@ -50,7 +128,13 @@
     "id": "soda-for-sparc",
     "image": "/images/projects/soda.png",
     "description": "SODA is an Electron based application to help researchers of the NIH SPARC program comply with the rules for data sharing to the SPARC data portal. It used native html, js and css alongside a python based backend to achieve this goal. Google Analytics is used to track the usage of the application.",
-    "tech": ["electron", "js", "python", "storybook", "googleanalytics"],
+    "tech": [
+      "electron",
+      "js",
+      "python",
+      "storybook",
+      "googleanalytics"
+    ],
     "github": "https://github.com/fairdataihub/SODA-for-SPARC",
     "url": "https://fairdataihub.org/sodaforsparc"
   },
@@ -58,8 +142,14 @@
     "title": "FAIR Data Innovations Hub Website",
     "id": "fairdataihub-org",
     "image": "/images/projects/fairdataihuborg.png",
-    "description": "A Next.js website created for the FAIR Data Innovations Hub organization. This site uses Vercel serverless functions for contact forms with custom email responses. A custom markdown based blog has been integrated for news and updates. End-to-end testing is handled via Cypress.",
-    "tech": ["nextjs", "ts", "react", "tailwind", "cypress"],
+    "description": "The Next.js website for the FAIR Data Innovations Hub, covering the lab's projects, team, impact and careers. It includes a markdown-based blog with author, category and tag pages, generated RSS feeds and Giscus comments, along with an events section and a photo gallery.",
+    "tech": [
+      "nextjs",
+      "ts",
+      "react",
+      "tailwind",
+      "cypress"
+    ],
     "github": "https://github.com/fairdataihub/fairdataihub.org",
     "url": "https://fairdataihub.org"
   },
@@ -68,25 +158,27 @@
     "id": "aireadi",
     "image": "/images/projects/aireadi.png",
     "description": "The AI-READI organization is generating a flagship AI-ready and ethically-sourced dataset to support future AI-driven discoveries in diabetes. The AI-READI website is built with Next.js and is the main source of information about the project.",
-    "tech": ["nextjs", "ts", "react", "chakraui", "tailwind"],
+    "tech": [
+      "nextjs",
+      "ts",
+      "react",
+      "chakraui",
+      "tailwind"
+    ],
     "github": "https://github.com/AI-READI/aireadi.org",
     "url": "https://aireadi.org"
-  },
-  {
-    "title": "FAIRshare Authentication",
-    "id": "fairshare-authentication",
-    "image": "/images/projects/fairshareauth.png",
-    "description": "Since FAIRshare integrates with external data repositories, an external browser based authentication system was created to allow users to log into their data sources and archival platforms. This system is built with Next.js and uses a custom API to handle the authentication process. Custom protocols are used to handle communication between the browser and the FAIRshare Electron application.",
-    "tech": ["nextjs", "ts", "react", "tailwind"],
-    "github": "https://github.com/fairdataihub/FAIRshare-Auth",
-    "url": "https://auth.fairshareapp.io"
   },
   {
     "title": "SPARClink",
     "id": "sparclink",
     "image": "/images/projects/sparclink.png",
     "description": "A hackathon project that uses data from the SPARC portal to create graph-based visualizations about the reuse of data from SPARC experiments. A custom Flask backend is used to handle some minor data manipulation and machine learning features on the gathered data.",
-    "tech": ["vue3", "tailwind", "flask", "python"],
+    "tech": [
+      "vue3",
+      "tailwind",
+      "flask",
+      "python"
+    ],
     "github": "https://github.com/fairdataihub/SPARClink",
     "url": "https://sparclink.vercel.app/"
   },
@@ -95,7 +187,14 @@
     "id": "bi-trifurcation-calculator",
     "image": "/images/projects/bitrifurcation.png",
     "description": "When stenting a diseased artery segment in a bifurcation or trifurcation, it is important to ensure diameters that will achieve optimal blood flow to prevent risks of restenosis. This calculator helps to determine the optimal diameter for a diseased segment knowing the diameters of the other two or three segments in a bifurcation or trifurcation, respectively.",
-    "tech": ["nuxt", "vue3", "ts", "tailwind", "naiveui", "vite"],
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "tailwind",
+      "naiveui",
+      "vite"
+    ],
     "github": "https://github.com/fairdataihub/bitri-calculator",
     "url": "https://arterydiametercalc.com/"
   }

@@ -14,10 +14,10 @@ export default function About() {
       </Head>
 
       <main className="min-h-[calc(100vh-56px)] h-full">
-        <section className="mx-auto flex h-full w-full max-w-screen-lg flex-col px-3 pb-32 pt-10 md:pt-20">
-          <div className="flex flex-col items-start justify-center px-4 text-left text-xl text-slate-800">
-            <h1 className="mb-4 mt-4 text-left text-5xl font-bold ">
-              About me 👋
+        <section className="mx-auto flex h-full w-full max-w-5xl flex-col px-3 pb-32 pt-10 md:pt-20">
+          <div className="flex flex-col items-start justify-center px-4 text-left text-xl leading-relaxed text-slate-800">
+            <h1 className="mb-4 mt-4 text-5xl font-bold tracking-tight">
+              About me
             </h1>
 
             <div>
@@ -34,6 +34,7 @@ export default function About() {
                   icon="twemoji:flag-sri-lanka"
                   height="18"
                   className="mr-2 inline"
+                  aria-hidden
                 />
                 but ended up moving to California to attend college. After
                 graduating from California State University, Fresno with a
@@ -62,22 +63,20 @@ export default function About() {
                   href="/projects"
                   data-umami-event="About - projects link"
                 >
-                  {' '}
-                  worked{' '}
-                </StyledLink>{' '}
-                on.
+                  worked on
+                </StyledLink>
+                .
               </p>
 
               <p className="mt-4">
                 If you would like to see some of the publications that I&apos;ve
-                authored or been a part of, checkout the
+                authored or been a part of, check out the{' '}
                 <StyledLink
                   href="/publications"
                   data-umami-event="About - publications link"
                 >
-                  {' '}
-                  publications{' '}
-                </StyledLink>
+                  publications
+                </StyledLink>{' '}
                 section. I am very much a proponent of open access, so if you
                 are interested in reading my works, please reach out to me at{' '}
                 <StyledLink
@@ -98,17 +97,15 @@ export default function About() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <div>
-                <StyledLink href="/resume/SanjaySoundarajan-Resume.pdf">
-                  <StyledButton data-umami-event="View resume - form button">
-                    <div className="flex items-center space-x-2 text-base">
-                      <Icon icon="mdi:resume" width="20" height="20" />
-
-                      <span>View my Resume</span>
-                    </div>
-                  </StyledButton>
-                </StyledLink>
-              </div>
+              <StyledButton
+                href="/resume/SanjaySoundarajan-Resume.pdf"
+                data-umami-event="View resume - form button"
+              >
+                <span className="flex items-center space-x-2 text-base">
+                  <Icon icon="mdi:resume" width="20" height="20" aria-hidden />
+                  <span>View my Resume</span>
+                </span>
+              </StyledButton>
 
               <div
                 data-tally-open="wdWpJo"

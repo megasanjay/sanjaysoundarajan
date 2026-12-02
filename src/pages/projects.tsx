@@ -44,13 +44,13 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
       </Head>
 
       <main className="divide-y ">
-        <section className="mx-auto flex w-full max-w-screen-lg flex-col px-3 pt-10 md:pt-20">
+        <section className="mx-auto flex w-full max-w-5xl flex-col px-3 pt-10 md:pt-20">
           <div className="flex flex-col items-start justify-center px-4 text-left text-xl text-slate-800">
-            <h1 className="mb-2 mt-4 text-left text-5xl font-bold ">
-              Projects 🛠️
+            <h1 className="mb-2 mt-4 text-5xl font-bold tracking-tight">
+              Projects
             </h1>
 
-            <p className="mt-4">
+            <p className="mt-4 max-w-3xl leading-relaxed">
               A list of all the things I have been a part of. All of these
               projects are open source so you can check them out on GitHub.
             </p>
@@ -98,13 +98,15 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center transition-all hover:text-amber-500 pl-2"
+                        className="flex items-center transition-all rounded-sm hover:text-orange-700 pl-2"
                         data-umami-event="Projects"
+                        aria-label={`${project.title} on GitHub (opens in a new tab)`}
                         data-umami-event-type="GitHub link"
                         data-umami-event-id={project.id}
                       >
                         <Icon
                           icon="ant-design:github-filled"
+                          aria-hidden
                           width="25"
                           height="25"
                         />
@@ -113,13 +115,15 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center transition-all hover:text-amber-500 "
+                        className="flex items-center transition-all rounded-sm hover:text-orange-700 "
                         data-umami-event="Projects"
+                        aria-label={`${project.title} website (opens in a new tab)`}
                         data-umami-event-type="Demo link"
                         data-umami-event-id={project.id}
                       >
                         <Icon
                           icon="akar-icons:link-out"
+                          aria-hidden
                           width="20"
                           height="20"
                         />
@@ -132,13 +136,13 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
           </div>
         </section>
 
-        <section className="mx-auto flex w-full max-w-screen-lg flex-col px-3 pb-32 pt-10 md:pt-10">
+        <section className="mx-auto flex w-full max-w-5xl flex-col px-3 pb-32 pt-10 md:pt-10">
           <div className="flex flex-col items-start justify-center px-4 text-left text-xl text-slate-800">
-            <h1 className="mb-2 mt-4 text-left text-5xl font-bold ">
+            <h2 className="mb-2 mt-4 text-5xl font-bold tracking-tight">
               Everything else...
-            </h1>
+            </h2>
 
-            <p className="mt-4">
+            <p className="mt-4 max-w-3xl leading-relaxed">
               Occasionally I work on projects that are born out of curiosity.
               The following list includes components, libraries, demos, starter
               templates and anything else that piqued my interest. All of these
@@ -152,9 +156,9 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                 key={project.title}
                 className="flex w-full flex-col px-3 py-4 pt-8 "
               >
-                <h2 className="mb-1 text-3xl font-bold md:pl-10">
+                <h3 className="mb-1 text-3xl font-bold md:pl-10">
                   {project.title}
-                </h2>
+                </h3>
 
                 <div className="flex w-full flex-col py-2 md:flex-row md:items-center md:justify-around md:px-3">
                   <div className="rounded-lg pb-5 md:w-5/12">
@@ -179,8 +183,8 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                         <img
                           key={url}
                           src={url}
-                          alt="badge"
-                          className="h-[10x] w-auto"
+                          alt=""
+                          className="h-5 w-auto"
                         />
                       ))}
                     </div>
@@ -196,13 +200,15 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center transition-all hover:text-amber-500 pl-2"
+                        className="flex items-center transition-all rounded-sm hover:text-orange-700 pl-2"
                         data-umami-event="Everything Else"
+                        aria-label={`${project.title} on GitHub (opens in a new tab)`}
                         data-umami-event-type="GitHub link"
                         data-umami-event-id={project.id}
                       >
                         <Icon
                           icon="ant-design:github-filled"
+                          aria-hidden
                           width="25"
                           height="25"
                         />
@@ -212,12 +218,18 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                           href={project.npm}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center transition-all hover:text-amber-500"
+                          className="flex items-center transition-all rounded-sm hover:text-orange-700"
                           data-umami-event="Everything Else"
+                          aria-label={`${project.title} on npm (opens in a new tab)`}
                           data-umami-event-type="Npm link"
                           data-umami-event-id={project.id}
                         >
-                          <Icon icon="carbon:logo-npm" width="25" height="25" />
+                          <Icon
+                            icon="carbon:logo-npm"
+                            aria-hidden
+                            width="25"
+                            height="25"
+                          />
                         </a>
                       )}
                       {project.url && (
@@ -225,13 +237,15 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center transition-all hover:text-amber-500"
+                          className="flex items-center transition-all rounded-sm hover:text-orange-700"
                           data-umami-event="Everything Else"
+                          aria-label={`${project.title} website (opens in a new tab)`}
                           data-umami-event-type="Demo link"
                           data-umami-event-id={project.id}
                         >
                           <Icon
                             icon="akar-icons:link-out"
+                            aria-hidden
                             width="20"
                             height="20"
                           />

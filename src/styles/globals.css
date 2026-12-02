@@ -4,12 +4,16 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
-@theme {
-  --font-primary:
-    Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+/* Font families are loaded with next/font in _app.tsx and exposed as CSS vars. */
+@theme inline {
+  --font-sans:
+    var(--nf-body), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-inter: Inter, sans-serif;
+  --font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--nf-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
+@theme {
   /* Customize the primary palette here */
   --color-primary-50: rgb(240 249 255); /* #f0f9ff */
   --color-primary-100: rgb(224 242 254); /* #e0f2fe */
@@ -92,19 +96,6 @@ html {
 }
 
 @layer base {
-  /* inter var - latin */
-  @font-face {
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: optional;
-    src: url('/fonts/inter-var-latin.woff2') format('woff2');
-    unicode-range:
-      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-      U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-      U+FEFF, U+FFFD;
-  }
-
   .cursor-newtab {
     cursor:
       url('/images/new-tab.png') 10 10,
@@ -113,32 +104,50 @@ html {
 
   /* #region  /**=========== Typography =========== */
   .h0 {
-    @apply font-inter text-3xl font-bold md:text-5xl;
+    @apply font-display tracking-tight text-3xl font-bold md:text-5xl;
   }
 
   h1,
   .h1 {
-    @apply font-inter text-2xl font-bold md:text-4xl;
+    @apply font-display tracking-tight text-2xl font-bold md:text-4xl;
   }
 
   h2,
   .h2 {
-    @apply font-inter text-xl font-bold md:text-3xl;
+    @apply font-display tracking-tight text-xl font-bold md:text-3xl;
   }
 
   h3,
   .h3 {
-    @apply font-inter text-lg font-bold md:text-2xl;
+    @apply font-display tracking-tight text-lg font-bold md:text-2xl;
   }
 
   h4,
   .h4 {
-    @apply font-inter text-base font-bold md:text-lg;
+    @apply font-display tracking-tight text-base font-bold md:text-lg;
   }
 
   body,
   .p {
-    @apply font-inter text-sm md:text-base;
+    @apply font-sans text-sm text-slate-900 md:text-base;
+  }
+
+  /* Visible keyboard focus everywhere, without affecting mouse clicks. */
+  :focus-visible {
+    outline: 2px solid var(--color-orange-700);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
   /* #endregion  /**======== Typography =========== */
 

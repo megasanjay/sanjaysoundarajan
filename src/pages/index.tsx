@@ -1,6 +1,5 @@
 import { Icon } from '@iconify/react';
 import Head from 'next/head';
-import Link from 'next/link';
 import * as React from 'react';
 import LottieAnimation from '@/components/lotties';
 
@@ -25,27 +24,31 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex flex-col items-start justify-center px-4 text-center ">
-            <h1 className="mt-4 text-left text-5xl font-bold md:text-6xl ">
+          <div className="flex flex-col items-start justify-center px-4">
+            <h1 className="mt-4 text-5xl font-bold tracking-tight md:text-7xl">
               Hi! I&apos;m Sanjay
             </h1>
 
-            <p className="mt-6 text-left text-2xl text-slate-800 md:text-3xl md:w-10/12 font-medium">
+            <p className="mt-6 max-w-3xl text-2xl leading-snug text-slate-700 md:text-3xl">
               I&apos;m a Research Software Engineer for the FAIR Data
               Innovations Hub and I build tools for open science.
             </p>
 
-            <div className="mt-4">
-              <Link href="/about" passHref>
-                <div className="mt-4">
-                  <StyledButton data-umami-event="Home - About Me button">
-                    <div className="flex items-center space-x-2">
-                      <Icon icon="ri:user-5-fill" width="20" height="20" />
-                      <span>About Me</span>
-                    </div>
-                  </StyledButton>
-                </div>
-              </Link>
+            <div className="mt-8">
+              <StyledButton
+                href="/about"
+                data-umami-event="Home - About Me button"
+              >
+                <span className="flex items-center space-x-2">
+                  <Icon
+                    icon="ri:user-5-fill"
+                    width="20"
+                    height="20"
+                    aria-hidden
+                  />
+                  <span>About Me</span>
+                </span>
+              </StyledButton>
             </div>
           </div>
         </section>

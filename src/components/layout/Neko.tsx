@@ -36,7 +36,8 @@ export default function Neko() {
     <div className="relative neko-container sm:block">
       <div className="fixed bottom-5 right-5 neko-box">
         <button
-          className="inline-flex items-center justify-center px-4 py-2 text-base font-medium leading-6 text-gray-600 whitespace-no-wrap bg-orange-50 border border-gray-200 rounded-md shadow-xs hover:bg-gray-50 focus:outline-hidden focus:shadow-none opacity-50 hover:opacity-95 transition-all"
+          type="button"
+          className="inline-flex items-center justify-center whitespace-nowrap rounded-sm border border-slate-300 bg-white px-4 py-2 text-base font-medium leading-6 text-slate-700 shadow-xs motion-safe:transition-colors hover:bg-orange-50"
           onClick={toggleNeko}
           data-umami-event="Neko"
         >

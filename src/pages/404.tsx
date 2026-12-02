@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import Link from 'next/link';
 import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
@@ -23,18 +22,21 @@ export default function NotFoundPage() {
               width={300}
               height={300}
             />
-            <h1 className="mt-8 text-5xl ">Nothing to see here.</h1>
-            <p className="mt-4 max-w-xl text-xl">
+            <h1 className="mt-8 text-5xl font-bold tracking-tight">
+              Nothing to see here.
+            </h1>
+            <p className="mt-4 max-w-xl text-xl text-slate-700">
               Unfortunately, this is only a 404 page. You may have mistyped the
               address, or the page has been moved to another URL.
             </p>
-            <Link href="/" passHref>
-              <div className="mt-8">
-                <StyledButton data-umami-event="404 - Back to home button">
-                  Take me back to the home page
-                </StyledButton>
-              </div>
-            </Link>
+            <div className="mt-8">
+              <StyledButton
+                href="/"
+                data-umami-event="404 - Back to home button"
+              >
+                Take me back to the home page
+              </StyledButton>
+            </div>
           </div>
         </section>
       </main>

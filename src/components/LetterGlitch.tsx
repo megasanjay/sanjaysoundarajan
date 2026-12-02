@@ -232,8 +232,14 @@ const LetterGlitch = ({
     }
 
     context.current = canvas.getContext('2d');
+
+    // Respect reduced motion: draw one static frame and skip the glitching.
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     resizeCanvas();
-    animate();
+    if (!reducedMotion) animate();
 
     let resizeTimeout: NodeJS.Timeout;
 
@@ -243,7 +249,7 @@ const LetterGlitch = ({
       resizeTimeout = setTimeout(() => {
         cancelAnimationFrame(animationRef.current as number);
         resizeCanvas();
-        animate();
+        if (!reducedMotion) animate();
       }, 100);
     };
 
@@ -258,17 +264,20 @@ const LetterGlitch = ({
   }, [glitchSpeed]);
 
   return (
-    <div className="fixed inset-0 w-full h-full bg-white overflow-hidden -z-10">
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 w-full h-full bg-white overflow-hidden -z-10"
+    >
       <canvas
         ref={canvasRef}
         className="absolute inset-0 block w-full h-full -z-10"
       />
 
       {outerVignette && (
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-[radial-gradient(circle,_rgba(0,0,0,0)_60%,_rgba(0,0,0,1)_100%)]"></div>
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-[radial-gradient(circle,rgba(0,0,0,0)_60%,rgba(0,0,0,1)_100%)]"></div>
       )}
       {centerVignette && (
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-[radial-gradient(circle,_rgba(0,0,0,0.8)_0%,_rgba(0,0,0,0)_60%)]"></div>
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-[radial-gradient(circle,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_60%)]"></div>
       )}
     </div>
   );

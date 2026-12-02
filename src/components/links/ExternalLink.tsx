@@ -12,12 +12,13 @@ const ExternalLink = React.forwardRef<HTMLAnchorElement, ExternalLinkProps>(
       <a
         ref={ref}
         href={href}
-        className={`${className} link link-underline link-underline-black text-orange-500 transition-[color] hover:text-orange-400`}
+        className={`${className ?? ''} text-orange-700 underline decoration-orange-300 decoration-2 underline-offset-4 motion-safe:transition-colors hover:text-orange-800 hover:decoration-orange-700`}
         target="_blank"
         rel="noopener noreferrer"
         {...rest}
       >
         {children}
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   },

@@ -132,21 +132,30 @@ const TechTooltip: React.FC<ToolTipProps> = ({
       <motion.div
         animate={isPopoverOpen ? 'open' : 'closed'}
         variants={variants}
-        className="absolute -top-10 w-max rounded-lg border border-slate-100 bg-white px-3 py-1 pointer-events-none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 w-max rounded-sm border border-slate-200 bg-white px-3 py-1"
       >
-        <span className="text-base font-medium ">{techData.title}</span>
+        <span className="text-base font-medium">{techData.title}</span>
       </motion.div>
 
-      <div className=" hover:bg-orange-50 transition-all rounded-md p-1">
+      <span
+        role="img"
+        aria-label={techData.title}
+        tabIndex={0}
+        className="block rounded-sm p-1 hover:bg-orange-50 focus-visible:bg-orange-50"
+        onMouseEnter={() => setIsPopoverOpen(true)}
+        onMouseLeave={() => setIsPopoverOpen(false)}
+        onFocus={() => setIsPopoverOpen(true)}
+        onBlur={() => setIsPopoverOpen(false)}
+      >
         <Icon
           className="grayscale"
           icon={techData.icon}
           width={width}
           height={height}
-          onMouseEnter={() => setIsPopoverOpen(true)}
-          onMouseLeave={() => setIsPopoverOpen(false)}
+          aria-hidden
         />
-      </div>
+      </span>
     </div>
   );
 };

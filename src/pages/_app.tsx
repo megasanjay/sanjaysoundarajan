@@ -1,8 +1,33 @@
 import { AppProps } from 'next/app';
+import {
+  Atkinson_Hyperlegible_Mono,
+  Atkinson_Hyperlegible_Next,
+  Bricolage_Grotesque,
+} from 'next/font/google';
 import { useEffect } from 'react';
 
 import '@/styles/globals.css';
 import 'react-tippy/dist/tippy.css';
+
+// Body: Atkinson Hyperlegible was designed for low-vision readers.
+const bodyFont = Atkinson_Hyperlegible_Next({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--nf-body',
+});
+
+// Headings: a characterful grotesque with optical sizing.
+const displayFont = Bricolage_Grotesque({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--nf-display',
+});
+
+const monoFont = Atkinson_Hyperlegible_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--nf-mono',
+});
 
 // Extend Window interface to include our custom property
 declare global {
@@ -49,7 +74,13 @@ I'm a developer who loves building cool stuff.
     }
   }, []);
 
-  return <Component {...pageProps} />;
+  return (
+    <div
+      className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable} h-full font-sans`}
+    >
+      <Component {...pageProps} />
+    </div>
+  );
 }
 
 export default MyApp;

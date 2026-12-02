@@ -10,6 +10,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   // Put Header or Footer Here
   return (
     <div className="relative h-full">
+      <a
+        href="#content"
+        className="sr-only z-50 rounded-sm bg-white px-4 py-2 font-semibold text-orange-800 focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+      >
+        Skip to content
+      </a>
+
       <LetterGlitch
         glitchColors={['#64748b', '#f97316', '#10b981']}
         glitchSpeed={150}
@@ -21,7 +28,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <Header />
 
-      {children}
+      <div id="content" tabIndex={-1} className="outline-none">
+        {children}
+      </div>
 
       <BrowserView>
         <Neko />

@@ -1,10 +1,10 @@
 import { Icon } from '@iconify/react';
-import Head from 'next/head';
 import Image from 'next/image';
 import * as React from 'react';
 import urlMetadata from 'url-metadata';
 
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/Seo';
 import TechTooltip from '@/components/techTooltip/techTooltip';
 
 type portfolioType = {
@@ -39,9 +39,11 @@ interface PageProps {
 const Projects: React.FC<PageProps> = ({ eeJSON }) => {
   return (
     <Layout>
-      <Head>
-        <title> Projects | Sanjay Soundarajan </title>
-      </Head>
+      <Seo
+        title="Projects"
+        path="/projects"
+        description="Open-source projects by Sanjay Soundarajan, including FAIRhub, SODA for SPARC, SPARClink, FAIRshare and other tools for FAIR data and open science."
+      />
 
       <main className="divide-y ">
         <section className="mx-auto flex w-full max-w-5xl flex-col px-3 pt-10 md:pt-20">

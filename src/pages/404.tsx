@@ -1,8 +1,8 @@
-import Head from 'next/head';
 import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/Seo';
 import LottieAnimation from '@/components/lotties';
 
 import heroLottie from '~/lotties/404.json';
@@ -10,9 +10,7 @@ import heroLottie from '~/lotties/404.json';
 export default function NotFoundPage() {
   return (
     <Layout>
-      <Head>
-        <title> 404 | Unable to find resource </title>
-      </Head>
+      <Seo title="Page not found" path="/404" noindex />
 
       <main>
         <section className="bg-white">

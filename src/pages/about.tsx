@@ -1,17 +1,19 @@
 import { Icon } from '@iconify/react';
-import Head from 'next/head';
 import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/Seo';
 import StyledLink from '@/components/links/StyledLink';
 
 export default function About() {
   return (
     <Layout>
-      <Head>
-        <title> About | Sanjay Soundarajan </title>
-      </Head>
+      <Seo
+        title="About"
+        path="/about"
+        description="Hi, I am Sanjay Soundarajan, a Research Software Engineer at the FAIR Data Innovations Hub. My background, my experience, and the tools I build for open science."
+      />
 
       <main className="min-h-[calc(100vh-56px)] h-full">
         <section className="mx-auto flex h-full w-full max-w-5xl flex-col px-3 pb-32 pt-10 md:pt-20">

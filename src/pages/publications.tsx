@@ -1,5 +1,4 @@
 import { Icon } from '@iconify/react';
-import Head from 'next/head';
 import * as React from 'react';
 
 type publicationType = {
@@ -15,9 +14,42 @@ type publicationType = {
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/Seo';
 import StyledLink from '@/components/links/StyledLink';
 
 import PublicationsJSON from '~/data/publications.json';
+
+const publicationsJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: (
+      PublicationsJSON as (publicationType & { publicationDate?: string })[]
+    ).map((publication, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'ScholarlyArticle',
+        headline: publication.title,
+        name: publication.title,
+        url: publication.url,
+        ...(publication.doi && {
+          sameAs: `https://doi.org/${publication.doi}`,
+        }),
+        ...(publication.publicationDate && {
+          datePublished: publication.publicationDate,
+        }),
+        ...(publication.conferenceTitle && {
+          isPartOf: {
+            '@type': 'Periodical',
+            name: publication.conferenceTitle,
+          },
+        }),
+        author: { '@id': 'https://sanjaysoundarajan.dev/#person' },
+      },
+    })),
+  },
+];
 
 const profiles = [
   {
@@ -45,9 +77,12 @@ const profiles = [
 export default function Publications() {
   return (
     <Layout>
-      <Head>
-        <title> Publications | Sanjay Soundarajan</title>
-      </Head>
+      <Seo
+        title="Publications"
+        path="/publications"
+        description="Peer-reviewed publications and research by Sanjay Soundarajan on FAIR data, open science, biomedical data sharing and responsible AI."
+        jsonLd={publicationsJsonLd}
+      />
 
       <main>
         <section className="mx-auto flex w-full max-w-5xl flex-col px-3 pb-32 pt-10 md:pt-20">

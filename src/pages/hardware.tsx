@@ -1,8 +1,8 @@
 import { Icon } from '@iconify/react';
-import Head from 'next/head';
 import * as React from 'react';
 
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/Seo';
 
 type Spec = {
   label: string;
@@ -265,9 +265,11 @@ export default function Hardware() {
 
   return (
     <Layout>
-      <Head>
-        <title> Hardware | Sanjay Soundarajan </title>
-      </Head>
+      <Seo
+        title="Hardware"
+        path="/hardware"
+        description="The computers, peripherals and audio gear Sanjay Soundarajan uses every day for software development."
+      />
 
       <main className="h-full min-h-[calc(100vh-56px)]">
         <div className="mx-auto w-full max-w-5xl px-7 pb-32 pt-14 md:pt-24">

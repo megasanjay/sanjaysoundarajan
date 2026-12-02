@@ -1,5 +1,4 @@
 import { Icon } from '@iconify/react';
-import Head from 'next/head';
 import * as React from 'react';
 import LottieAnimation from '@/components/lotties';
 
@@ -7,12 +6,11 @@ import heroLottie from '~/lotties/hi.json';
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/Seo';
 export default function Home() {
   return (
     <Layout>
-      <Head>
-        <title> Sanjay Soundarajan </title>
-      </Head>
+      <Seo path="/" />
 
       <main className="h-[calc(100vh-56px)] flex items-center">
         <section className="mx-auto flex w-full max-w-screen-lg flex-col px-3">

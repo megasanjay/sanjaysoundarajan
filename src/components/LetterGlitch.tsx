@@ -139,25 +139,23 @@ const LetterGlitch = ({
       return;
     }
 
-    const parent = canvas.parentElement;
-    if (!parent) {
-      return;
-    }
-
+    // The background is fixed to the viewport, so size the canvas to the
+    // window rather than the page (which keeps growing as images load).
     const dpr = window.devicePixelRatio || 1;
-    const rect = parent.getBoundingClientRect();
+    const width = window.innerWidth;
+    const height = window.innerHeight;
 
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
 
     if (context.current) {
       context.current.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    const { columns, rows } = calculateGrid(rect.width, rect.height);
+    const { columns, rows } = calculateGrid(width, height);
     initializeLetters(columns, rows);
     drawLetters();
   };
@@ -260,7 +258,7 @@ const LetterGlitch = ({
   }, [glitchSpeed]);
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-white overflow-hidden -z-10">
+    <div className="fixed inset-0 w-full h-full bg-white overflow-hidden -z-10">
       <canvas
         ref={canvasRef}
         className="absolute inset-0 block w-full h-full -z-10"

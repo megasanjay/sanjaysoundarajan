@@ -23,6 +23,30 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col items-start justify-center px-4">
+            <a
+              href="https://kato.day"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="Home - kato.day badge"
+              className="group inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 py-1 pl-1 pr-3 text-sm font-medium text-slate-700 motion-safe:transition-colors hover:border-orange-400 hover:bg-orange-100 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+            >
+              <span className="rounded-full bg-orange-600 px-2 py-0.5 text-xs font-semibold text-white">
+                New
+              </span>
+              <span>
+                Try{' '}
+                <span className="font-semibold text-orange-700">kato.day</span>
+              </span>
+              <Icon
+                icon="ri:arrow-right-line"
+                width="16"
+                height="16"
+                aria-hidden
+                className="text-orange-600 motion-safe:transition-transform group-hover:translate-x-0.5"
+              />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+
             <h1 className="mt-4 text-5xl font-bold tracking-tight md:text-7xl">
               Hi! I&apos;m Sanjay
             </h1>

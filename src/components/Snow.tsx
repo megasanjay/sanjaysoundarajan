@@ -251,8 +251,17 @@ export default function Snow() {
 
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const newWidth = window.innerWidth;
+      const newHeight = window.innerHeight;
+      const widthChanged = newWidth !== width;
+
+      // On mobile the address bar showing and hiding changes the height while
+      // scrolling. Keep the tallest height seen for this width so the canvas
+      // and wrap span stay stable, and never reseed the flakes for it
+      if (!widthChanged && newHeight <= height) return;
+
+      width = newWidth;
+      height = widthChanged ? newHeight : Math.max(height, newHeight);
       span = height + WRAP_MARGIN * 2;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -262,13 +271,26 @@ export default function Snow() {
 
       // Scale flake count with viewport area, capped for performance
       const count = Math.min(Math.floor((width * height) / 18000), 100);
-      flakes = Array.from({ length: count }, createFlake);
+      if (widthChanged) {
+        flakes = Array.from({ length: count }, createFlake);
+      } else {
+        // Height only grew: keep the existing flakes and top up the count
+        while (flakes.length < count) flakes.push(createFlake());
+      }
+    };
+
+    // iOS reports negative or past-the-end scroll during the overscroll
+    // bounce; clamp it so the bounce doesn't yank the flakes around
+    const getScrollY = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(window.scrollY, Math.max(0, maxScroll)));
     };
 
     const draw = () => {
       // Ease toward the real scroll position so the flakes drift into place
       // and keep moving briefly after scrolling stops
-      const scrollStep = (window.scrollY - easedScrollY) * SCROLL_EASE;
+      const scrollStep = (getScrollY() - easedScrollY) * SCROLL_EASE;
       easedScrollY += scrollStep;
       scrollVelocity = scrollVelocity * 0.95 + scrollStep * 0.05;
 

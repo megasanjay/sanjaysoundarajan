@@ -106,6 +106,22 @@
     "url": "https://sjy.so/links"
   },
   {
+    "title": "Colorize",
+    "id": "colorize",
+    "image": "/images/projects/colorize.png",
+    "description": "Colorize is a small game where you find the odd one out. You see a grid of circles, and one of them is a slightly different color. Pick it before the timer runs out.\n\nA game is 15 rounds across three levels, with bigger grids, smaller color differences and less time as you go. Colors are generated in OKLCH and the odd circle differs only in lightness, so every hue is equally hard and the game works with most types of color blindness. Scores can be submitted to a global leaderboard, and your own history is kept in the browser.\n\nIt is built with Nuxt 4 and Nuxt UI, with scores stored in a libSQL database.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind",
+      "zod"
+    ],
+    "github": "https://github.com/megasanjay/colorize",
+    "url": "https://colorize.sanjaysoundarajan.dev/"
+  },
+  {
     "title": "FAIRshare",
     "id": "fairshare",
     "image": "/images/projects/fairshare.png",
@@ -172,7 +188,7 @@
     "title": "Kalai",
     "id": "kalai",
     "image": "/images/projects/kalai.png",
-    "description": "Kalai is a thumbnail generation service that creates branded social media preview images for FAIR Data Innovations Hub projects. Instead of designing a thumbnail by hand for every page, our apps call a single API endpoint with a title and description and get back a consistent, on-brand Open Graph image.\n\nIt is built with Next.js and Vercel's OG image generation running on edge functions, and has a small web interface for previewing, copying and downloading thumbnails.",
+    "description": "Kalai is a thumbnail generation service that creates branded social media preview images for FAIR Data Innovations Hub projects. Instead of designing a thumbnail by hand for every page, our apps call a single API endpoint with a title and description and get back a consistent, on-brand 1200×630 Open Graph image. Title and description font sizes shrink together to fit, so even long poster titles fit without editing.\n\nIt is built with Next.js and Vercel's OG image generation, with a small web interface for previewing, copying and downloading thumbnails. In production, each rendered image is cached on Bunny Storage and served from its CDN, tracked in a libSQL database.",
     "tech": [
       "nextjs",
       "react",

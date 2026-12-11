@@ -186,7 +186,7 @@ export default function Publications() {
                         >
                           Abstract
                         </summary>
-                        <p className="mt-2 max-w-3xl border-l-2 border-orange-300 pl-4 text-base leading-relaxed text-slate-700">
+                        <p className="mt-2 border-l-2 border-orange-300 pl-4 text-base leading-relaxed text-slate-700">
                           {publication.abstract}
                         </p>
                       </details>
@@ -202,7 +202,7 @@ export default function Publications() {
                         >
                           Citation
                         </summary>
-                        <p className="mt-2 max-w-3xl wrap-break-word border-l-2 border-orange-300 pl-4 text-sm leading-relaxed text-slate-700">
+                        <p className="mt-2 wrap-break-word border-l-2 border-orange-300 pl-4 text-sm leading-relaxed text-slate-700">
                           {publication.citation}
                         </p>
                       </details>

@@ -29,7 +29,7 @@ const machines: Machine[] = [
   {
     id: 'desktop',
     name: 'Desktop',
-    role: 'Gaming rig',
+    role: 'Gaming rig and local LLM server',
     icon: 'ph:desktop-tower',
     ramGB: 32,
     storageTB: 8,
@@ -43,6 +43,13 @@ const machines: Machine[] = [
           { label: 'Motherboard', value: 'ASRock X870E Nova' },
           { label: 'PSU', value: 'Lian Li Edge 1300W' },
           { label: 'Case', value: 'Lian Li O11D EVO RGB' },
+        ],
+      },
+      {
+        title: 'Local LLM',
+        specs: [
+          { label: 'Model', value: 'Qwen4 35B A3B' },
+          { label: 'Runtime', value: 'LM Studio' },
         ],
       },
       {
@@ -216,7 +223,7 @@ const MachineSection: React.FC<{
 }> = ({ machine, index, lead }) => (
   <section
     aria-labelledby={machine.id}
-    className={`grid gap-x-10 gap-y-4 border-t border-slate-900 md:grid-cols-[15rem_1fr] ${
+    className={`grid gap-x-10 gap-y-4 border-t border-slate-900 md:grid-cols-[19rem_1fr] ${
       lead ? 'py-10' : 'py-8'
     }`}
   >

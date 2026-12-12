@@ -91,7 +91,7 @@ export default function Publications() {
               Publications & Research
             </h1>
 
-            <p className="mt-4 max-w-3xl leading-relaxed">
+            <p className="mt-4 leading-relaxed">
               All my research work, that has been published (in reverse
               chronological order), is listed here. If you are interested in
               reading any specific publication, please reach out to me at{' '}

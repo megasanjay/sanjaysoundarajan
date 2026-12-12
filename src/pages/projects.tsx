@@ -4,18 +4,9 @@ import * as React from 'react';
 import urlMetadata from 'url-metadata';
 
 import Layout from '@/components/layout/Layout';
+import ProjectCard, { ProjectType } from '@/components/ProjectCard';
 import Seo from '@/components/Seo';
 import TechTooltip from '@/components/techTooltip/techTooltip';
-
-type portfolioType = {
-  title: string;
-  id: string;
-  image: string;
-  description: string;
-  tech: string[];
-  github: string;
-  url?: string;
-};
 
 type EEType = {
   title: string;
@@ -52,7 +43,7 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
               Projects
             </h1>
 
-            <p className="mt-4 max-w-3xl leading-relaxed">
+            <p className="mt-4 leading-relaxed">
               A list of all the things I have been a part of. All of these
               projects are open source so you can check them out on GitHub.
             </p>
@@ -64,78 +55,12 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
           </div>
 
           <div className="mt-4 flex w-full flex-col items-start justify-center divide-y px-4 text-left text-xl text-slate-700">
-            {projectsJSON.map((project: portfolioType) => (
-              <article
-                key={project.title}
-                className="flex w-full flex-col py-10"
-              >
-                <h2 className="mb-5 text-3xl font-bold tracking-tight text-slate-900">
-                  {project.title}
-                </h2>
-
-                <div className="grid w-full gap-6 md:grid-cols-[5fr_6fr] md:gap-10">
-                  <div>
-                    <Image
-                      src={project.image}
-                      alt={`screenshots of ${project.title}`}
-                      width="1342"
-                      height="975"
-                      priority={true}
-                    />
-                  </div>
-
-                  <div className="flex flex-col">
-                    <div className="space-y-4 text-lg leading-relaxed text-slate-700">
-                      {project.description.split('\n\n').map((para) => (
-                        <p key={para}>{para}</p>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap items-center">
-                      {project.tech.map((tech: string) => (
-                        <TechTooltip key={tech} tech={tech} />
-                      ))}
-                    </div>
-
-                    <div className="mt-3 flex items-center gap-3 ml-2">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center transition-all rounded-sm hover:text-orange-600"
-                        data-umami-event="Projects"
-                        aria-label={`${project.title} on GitHub (opens in a new tab)`}
-                        data-umami-event-type="GitHub link"
-                        data-umami-event-id={project.id}
-                      >
-                        <Icon
-                          icon="ant-design:github-filled"
-                          aria-hidden
-                          width="25"
-                          height="25"
-                        />
-                      </a>
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center transition-all rounded-sm hover:text-orange-600 "
-                        data-umami-event="Projects"
-                        aria-label={`${project.title} website (opens in a new tab)`}
-                        data-umami-event-type="Demo link"
-                        data-umami-event-id={project.id}
-                      >
-                        <Icon
-                          icon="akar-icons:link-out"
-                          aria-hidden
-                          width="20"
-                          height="20"
-                        />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </article>
+            {projectsJSON.map((project: ProjectType) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                event="Projects"
+              />
             ))}
           </div>
         </section>

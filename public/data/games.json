@@ -1,0 +1,11 @@
+[
+  {
+    "title": "Colorize",
+    "id": "colorize",
+    "image": "/images/projects/colorize.png",
+    "description": "Colorize is a small game where you find the odd one out. You see a grid of circles, and one of them is a slightly different color. Pick it before the timer runs out.\n\nA game is 15 rounds across three levels, with bigger grids, smaller color differences and less time as you go. Colors are generated in OKLCH and the odd circle differs only in lightness, so every hue is equally hard and the game works with most types of color blindness. Scores can be submitted to a global leaderboard, and your own history is kept in the browser.\n\nIt is built with Nuxt 4 and Nuxt UI, with scores stored in a libSQL database.",
+    "tech": ["nuxt", "vue3", "ts", "nuxtui", "tailwind", "zod"],
+    "github": "https://github.com/megasanjay/colorize",
+    "url": "https://colorize.sanjaysoundarajan.dev/"
+  }
+]

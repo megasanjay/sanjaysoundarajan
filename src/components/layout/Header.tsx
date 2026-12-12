@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const navigationBarLinks = [
   { href: '/projects', label: 'Projects' },
+  { href: '/games', label: 'Games' },
   { href: '/publications', label: 'Publications' },
   { href: '/about', label: 'About Me' },
   { href: '/hardware', label: 'Hardware' },

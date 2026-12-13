@@ -12,7 +12,7 @@ const Games: React.FC = () => {
       <Seo
         title="Games"
         path="/games"
-        description="Small open-source browser games by Sanjay Soundarajan, including Colorize, a game where you find the odd color out."
+        description="Small open-source browser games by Sanjay Soundarajan, including Driftword, a calm word puzzle, and Colorize, a game where you find the odd color out."
       />
 
       <main>

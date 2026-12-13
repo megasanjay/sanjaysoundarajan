@@ -4,8 +4,30 @@
     "id": "colorize",
     "image": "/images/projects/colorize.png",
     "description": "Colorize is a small game where you find the odd one out. You see a grid of circles, and one of them is a slightly different color. Pick it before the timer runs out.\n\nA game is 15 rounds across three levels, with bigger grids, smaller color differences and less time as you go. Colors are generated in OKLCH and the odd circle differs only in lightness, so every hue is equally hard and the game works with most types of color blindness. Scores can be submitted to a global leaderboard, and your own history is kept in the browser.\n\nIt is built with Nuxt 4 and Nuxt UI, with scores stored in a libSQL database.",
-    "tech": ["nuxt", "vue3", "ts", "nuxtui", "tailwind", "zod"],
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind",
+      "zod"
+    ],
     "github": "https://github.com/megasanjay/colorize",
     "url": "https://colorize.sanjaysoundarajan.dev/"
+  },
+  {
+    "title": "Driftword",
+    "id": "driftword",
+    "image": "/images/projects/driftword.png",
+    "description": "Driftword is a calm word puzzle. You spell words from a ring of letter tiles until you have found every hidden word. Swipe across the tiles, tap them or type.\n\nThe number on each tile is how many of the remaining words need that letter, and the tile leaves the ring when it reaches zero. There is no timer, hints are free, and the puzzles never run out, going from easy to medium to hard and around again. Answers are common, familiar words, and recent ones are kept from coming back too soon.\n\nIt is built with Nuxt 4 and Nuxt UI. The server generates a new random puzzle for every game, with no database and no accounts.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind"
+    ],
+    "github": "https://github.com/megasanjay/driftword",
+    "url": "https://driftword.sanjaysoundarajan.dev/"
   }
 ]

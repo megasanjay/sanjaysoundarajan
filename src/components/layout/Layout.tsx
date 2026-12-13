@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { BrowserView } from 'react-device-detect';
 
+import Background from '@/components/backgrounds';
 import Header from '@/components/layout/Header';
 import Neko from '@/components/layout/Neko';
-import LetterGlitch from '@/components/LetterGlitch';
 import Snow from '@/components/Snow';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -17,12 +17,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
-      <LetterGlitch
-        glitchColors={['#64748b', '#f97316', '#10b981']}
-        glitchSpeed={150}
-        centerVignette={false}
-        outerVignette={false}
-      />
+      <Background />
 
       <Snow />
 

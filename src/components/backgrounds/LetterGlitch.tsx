@@ -13,6 +13,7 @@ const LetterGlitch = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationRef = useRef<number | null>(null);
+  const frameTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const letters = useRef<
     {
@@ -219,7 +220,7 @@ const LetterGlitch = ({
     }
 
     // Throttle FPS
-    setTimeout(() => {
+    frameTimeoutRef.current = setTimeout(() => {
       animationRef.current = requestAnimationFrame(animate);
     }, 1000 / 30); // Adjust to 30 FPS or another rate as needed
   };
@@ -241,13 +242,20 @@ const LetterGlitch = ({
     resizeCanvas();
     if (!reducedMotion) animate();
 
-    let resizeTimeout: NodeJS.Timeout;
+    let resizeTimeout: NodeJS.Timeout | undefined;
+
+    // The loop alternates between a timeout and a frame; clear whichever is
+    // pending, or it would keep running after unmount
+    const stop = () => {
+      clearTimeout(frameTimeoutRef.current);
+      cancelAnimationFrame(animationRef.current as number);
+    };
 
     const handleResize = () => {
       clearTimeout(resizeTimeout);
 
       resizeTimeout = setTimeout(() => {
-        cancelAnimationFrame(animationRef.current as number);
+        stop();
         resizeCanvas();
         if (!reducedMotion) animate();
       }, 100);
@@ -256,7 +264,8 @@ const LetterGlitch = ({
     window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(animationRef.current!);
+      clearTimeout(resizeTimeout);
+      stop();
 
       window.removeEventListener('resize', handleResize);
     };

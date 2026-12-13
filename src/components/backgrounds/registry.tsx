@@ -1,0 +1,46 @@
+import dynamic from 'next/dynamic';
+import type { ComponentType } from 'react';
+
+// Each background is its own chunk, so visitors only download the one they get
+const LetterGlitch = dynamic(
+  () => import('@/components/backgrounds/LetterGlitch'),
+  { ssr: false },
+);
+const LetterTerrain = dynamic(
+  () => import('@/components/backgrounds/LetterTerrain'),
+  { ssr: false },
+);
+
+export interface BackgroundEntry {
+  // Saved in sessionStorage, so keep it stable
+  id: string;
+  // Name shown in the switcher
+  label: string;
+  Component: ComponentType;
+}
+
+// To add a background:
+// 1. Create a component in this folder that fills the viewport behind the page
+//    (`fixed inset-0 -z-10`, `aria-hidden`), stops its animation on unmount and
+//    holds still for prefers-reduced-motion
+// 2. Import it above with dynamic() and add it to this list
+// It then joins the random pick and shows up in the switcher (Alt/Option + B)
+export const BACKGROUNDS: BackgroundEntry[] = [
+  {
+    id: 'letter-glitch',
+    label: 'Letter glitch',
+    Component: () => (
+      <LetterGlitch
+        glitchColors={['#64748b', '#f97316', '#10b981']}
+        glitchSpeed={150}
+        centerVignette={false}
+        outerVignette={false}
+      />
+    ),
+  },
+  {
+    id: 'letter-terrain',
+    label: 'Letter terrain',
+    Component: LetterTerrain,
+  },
+];

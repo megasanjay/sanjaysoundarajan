@@ -10,6 +10,13 @@ const LetterTerrain = dynamic(
   () => import('@/components/backgrounds/LetterTerrain'),
   { ssr: false },
 );
+const Halftone = dynamic(() => import('@/components/backgrounds/Halftone'), {
+  ssr: false,
+});
+const GameOfLife = dynamic(
+  () => import('@/components/backgrounds/GameOfLife'),
+  { ssr: false },
+);
 
 export interface BackgroundEntry {
   // Saved in sessionStorage, so keep it stable
@@ -42,5 +49,15 @@ export const BACKGROUNDS: BackgroundEntry[] = [
     id: 'letter-terrain',
     label: 'Letter terrain',
     Component: LetterTerrain,
+  },
+  {
+    id: 'halftone',
+    label: 'Halftone',
+    Component: Halftone,
+  },
+  {
+    id: 'game-of-life',
+    label: 'Game of life',
+    Component: GameOfLife,
   },
 ];

@@ -9,11 +9,15 @@ import { useEffect } from 'react';
 import '@/styles/globals.css';
 import 'react-tippy/dist/tippy.css';
 
+// Next has no metrics for the two Atkinson fonts below, so it can't generate
+// size-matched fallbacks. Naming the fallbacks stops it trying and warning
+
 // Body: Atkinson Hyperlegible was designed for low-vision readers.
 const bodyFont = Atkinson_Hyperlegible_Next({
   subsets: ['latin'],
   display: 'swap',
   variable: '--nf-body',
+  fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'],
 });
 
 // Headings: a characterful grotesque with optical sizing.
@@ -28,6 +32,7 @@ const monoFont = Atkinson_Hyperlegible_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--nf-mono',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'monospace'],
 });
 
 // Extend Window interface to include our custom property

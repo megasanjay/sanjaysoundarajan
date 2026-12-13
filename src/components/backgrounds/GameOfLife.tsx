@@ -1,13 +1,24 @@
+// Remount on every edit: in Strict Mode, hot reloading doesn't re-run effects, so
+// the old animation would keep running
+// @refresh reset
 import { useEffect, useRef } from 'react';
+
+// How prominent the background is. Page text sits directly on top of it, so keep
+// these low
+const adjustable = {
+  // Opacity of the cells
+  cellOpacity: 0.1,
+  // Size of the square drawn in each 14px cell
+  squareSize: 9,
+};
 
 // Conway's Game of Life on a board that wraps around at the edges. Cells are
 // born in an accent colour and grey as they age. The pointer leaves living
 // cells behind, clicks release gliders, and a new pattern drops in now and then
 // so the board never settles
 
-// Cell pitch and the size of the square drawn inside it, in px
+// Cell pitch and the corner radius of the square drawn inside it, in px
 const CELL_SIZE = 14;
-const SQUARE_SIZE = 10;
 const SQUARE_RADIUS = 2;
 
 const FRAME_INTERVAL = 1000 / 30;
@@ -22,8 +33,6 @@ const WARM_UP = 30;
 // Chance of each cell around the pointer coming to life
 const POINTER_DENSITY = 0.3;
 
-// Page text sits directly on top of this, so keep it low
-const CELL_OPACITY = 0.2;
 // Per-frame easing of newborn cells. Quick, because dead cells vanish at once and
 // a slow fade in would make the whole board dim at every generation
 const FADE_IN = 0.4;
@@ -208,19 +217,19 @@ export default function GameOfLife({
     };
 
     const draw = () => {
-      const inset = (CELL_SIZE - SQUARE_SIZE) / 2;
+      const inset = (CELL_SIZE - adjustable.squareSize) / 2;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < glow.length; i++) {
         if (glow[i] < 0.03) continue;
-        ctx.globalAlpha = glow[i] * CELL_OPACITY;
+        ctx.globalAlpha = glow[i] * adjustable.cellOpacity;
         ctx.fillStyle = colors[i];
         ctx.beginPath();
         ctx.roundRect(
           (i % board.columns) * CELL_SIZE + inset,
           Math.floor(i / board.columns) * CELL_SIZE + inset,
-          SQUARE_SIZE,
-          SQUARE_SIZE,
+          adjustable.squareSize,
+          adjustable.squareSize,
           SQUARE_RADIUS,
         );
         ctx.fill();

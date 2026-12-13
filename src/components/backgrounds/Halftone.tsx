@@ -1,14 +1,25 @@
+// Remount on every edit: in Strict Mode, hot reloading doesn't re-run effects, so
+// the old animation would keep running
+// @refresh reset
 import { useEffect, useRef } from 'react';
 
 import { noise } from '@/components/backgrounds/noise';
+
+// How prominent the background is. Page text sits directly on top of it, so keep
+// these low
+const adjustable = {
+  // Opacity of the dots
+  dotOpacity: 0.13,
+  // Radius of the largest dots in px
+  maxRadius: 4,
+};
 
 // A halftone print of slow-moving clouds: a fixed grid of dots that swell and
 // shrink as the clouds pass. Dots grow around the pointer, and clicks send a
 // ring of larger dots outwards
 
-// Distance between dots and the radius of the largest ones, in px
+// Distance between dots in px
 const DOT_SPACING = 18;
-const MAX_RADIUS = 3.5;
 // Dots smaller than this are left out
 const MIN_RADIUS = 0.4;
 
@@ -22,9 +33,6 @@ const DRIFT_SPEED = 0.07;
 const COLOR_SIZE = 600;
 // How far the colour noise must be from zero for a dot to take an accent
 const ACCENT_THRESHOLD = 0.12;
-
-// Page text sits directly on top of this, so keep it low
-const DOT_OPACITY = 0.2;
 
 const POINTER_RADIUS = 110;
 const POINTER_STRENGTH = 0.55;
@@ -115,14 +123,18 @@ export default function Halftone({
       const second = new Path2D();
 
       let offset = false;
-      for (let y = 0; y <= height + MAX_RADIUS; y += DOT_SPACING / 2) {
+      for (
+        let y = 0;
+        y <= height + adjustable.maxRadius;
+        y += DOT_SPACING / 2
+      ) {
         // Every other row is shifted, which gives the diagonal print pattern
         for (
           let x = offset ? DOT_SPACING / 2 : 0;
-          x <= width + MAX_RADIUS;
+          x <= width + adjustable.maxRadius;
           x += DOT_SPACING
         ) {
-          const radius = getSize(x, y, time) * MAX_RADIUS;
+          const radius = getSize(x, y, time) * adjustable.maxRadius;
           if (radius < MIN_RADIUS) continue;
 
           const tint = noise(
@@ -141,7 +153,7 @@ export default function Halftone({
       }
 
       ctx.clearRect(0, 0, width, height);
-      ctx.globalAlpha = DOT_OPACITY;
+      ctx.globalAlpha = adjustable.dotOpacity;
       ctx.fillStyle = dotColor;
       ctx.fill(main);
       ctx.fillStyle = firstAccent;

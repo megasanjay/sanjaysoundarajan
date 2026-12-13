@@ -1,6 +1,18 @@
+// Remount on every edit: in Strict Mode, hot reloading doesn't re-run effects, so
+// the old animation would keep running
+// @refresh reset
 import { useEffect, useRef } from 'react';
 
 import { noise } from '@/components/backgrounds/noise';
+
+// How prominent the background is. Page text sits directly on top of it, so keep
+// these low
+const adjustable = {
+  // Opacity of a letter on a contour line
+  lineOpacity: 0.3,
+  // Opacity of the words that surface
+  wordOpacity: 0.9,
+};
 
 // A slowly drifting topographic map drawn with letters. Each cell of a text
 // grid lights up when a contour line of an invisible landscape passes through
@@ -35,11 +47,6 @@ const CONTOUR_LEVELS = 8;
 // Turns the landscape so its hills don't line up with the rows of letters
 const FIELD_COS = Math.cos(0.6);
 const FIELD_SIN = Math.sin(0.6);
-
-// Opacity of a letter on a contour line. Page text sits directly on top of
-// this, so keep it low
-const LINE_OPACITY = 0.34;
-const WORD_OPACITY = 0.6;
 
 // Per-frame easing: letters light up quickly and leave a slow trail
 const FADE_IN = 0.3;
@@ -242,7 +249,7 @@ export default function LetterTerrain({
 
       for (let i = 0; i < glow.length; i++) {
         if (glow[i] < 0.04) continue;
-        ctx.globalAlpha = glow[i] * LINE_OPACITY;
+        ctx.globalAlpha = glow[i] * adjustable.lineOpacity;
         ctx.fillStyle = colors[i];
         ctx.fillText(
           chars[i],
@@ -296,7 +303,7 @@ export default function LetterTerrain({
         const x = (word.column + i) * CELL_WIDTH;
         const y = word.row * CELL_HEIGHT;
         ctx.clearRect(x, y, CELL_WIDTH, CELL_HEIGHT);
-        ctx.globalAlpha = visibility * WORD_OPACITY;
+        ctx.globalAlpha = visibility * adjustable.wordOpacity;
         ctx.fillStyle = accents[0];
         ctx.fillText(visibility < 0.7 ? randomGlyph() : word.text[i], x, y);
       }

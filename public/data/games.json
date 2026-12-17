@@ -29,5 +29,20 @@
     ],
     "github": "https://github.com/megasanjay/driftword",
     "url": "https://driftword.sanjaysoundarajan.dev/"
+  },
+  {
+    "title": "One Off",
+    "id": "one-off",
+    "image": "/images/projects/one-off.png",
+    "description": "One Off is a word ladder game. You turn one word into another by changing a single letter at a time, and every step has to be a real word. Tap a letter and pick its replacement, or type the whole word.\n\nLetters turn green when they match the goal. The target is the shortest route through everyday words, though a rare word can sometimes beat it. There is no timer, hints and undo are free, and the puzzles never run out, going from easy to medium to hard and around again.\n\nIt is built with Nuxt 4 and Nuxt UI. The browser loads the word lists once and makes every puzzle itself, with no database and no accounts.",
+    "tech": [
+      "nuxt",
+      "vue3",
+      "ts",
+      "nuxtui",
+      "tailwind"
+    ],
+    "github": "https://github.com/megasanjay/one-off",
+    "url": "https://one-off.sanjaysoundarajan.dev/"
   }
 ]

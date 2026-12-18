@@ -39,6 +39,9 @@ const Ridgelines = dynamic(
   () => import('@/components/backgrounds/Ridgelines'),
   { ssr: false },
 );
+const Forecasts = dynamic(() => import('@/components/backgrounds/Forecasts'), {
+  ssr: false,
+});
 
 export interface BackgroundEntry {
   // Saved in sessionStorage, so keep it stable
@@ -111,5 +114,10 @@ export const BACKGROUNDS: BackgroundEntry[] = [
     id: 'ridgelines',
     label: 'Ridgelines',
     Component: Ridgelines,
+  },
+  {
+    id: 'forecasts',
+    label: 'Forecasts',
+    Component: Forecasts,
   },
 ];

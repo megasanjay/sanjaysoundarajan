@@ -28,6 +28,17 @@
     "npm": "https://www.npmjs.com/package/vue3-marquee"
   },
   {
+    "title": "Profile Metrics Card",
+    "id": "metrics",
+    "description": "Profile Metrics Card is a GitHub Action that draws SVG cards for your README, in light and dark versions. It can make a card for your whole GitHub profile, with things like your contribution calendar, languages and achievements, or a card for a single repository.",
+    "tech": ["ts"],
+    "github": "https://github.com/megasanjay/metrics",
+    "image": "https://raw.githubusercontent.com/megasanjay/megasanjay/main/profile-light.svg",
+    "badges": [
+      "https://img.shields.io/github/stars/megasanjay/metrics.svg?style=flat-square"
+    ]
+  },
+  {
     "title": "Logwatch",
     "id": "logwatch",
     "description": "Logwatch is a simple logstreaming service that allows you to stream your logs to a web page. It is a lightweight and easy to use solution that can be used in any application that can send remote logs to a server.",

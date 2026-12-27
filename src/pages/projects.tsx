@@ -16,6 +16,7 @@ type EEType = {
   github: string;
   url?: string;
   npm?: string;
+  image?: string;
   ogImage: string;
   badges: string[];
 };
@@ -92,12 +93,21 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
                 <div className="grid w-full gap-6 md:grid-cols-[5fr_6fr] md:items-start md:gap-10">
                   <div>
                     <Image
-                      src={project.ogImage}
-                      alt={`GitHub overview page for ${project.title}`}
+                      src={project.image ?? project.ogImage}
+                      alt={
+                        project.image
+                          ? `Preview of ${project.title}`
+                          : `GitHub overview page for ${project.title}`
+                      }
                       width="1200"
                       height="600"
                       priority={true}
-                      className="rounded-sm border border-slate-200"
+                      className={`rounded-sm border border-slate-200 ${
+                        // Custom images can be tall and transparent, so show the top on white
+                        project.image
+                          ? 'aspect-820/510 w-full bg-white object-cover object-top'
+                          : ''
+                      }`}
                     />
                   </div>
 

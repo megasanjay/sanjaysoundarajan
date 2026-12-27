@@ -1,12 +1,12 @@
 import { Icon } from '@iconify/react';
 import * as React from 'react';
-import LottieAnimation from '@/components/lotties';
-
-import heroLottie from '~/lotties/hi.json';
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
+import LottieAnimation from '@/components/lotties';
 import Seo from '@/components/Seo';
+
+import heroLottie from '~/lotties/hi.json';
 export default function Home() {
   return (
     <Layout>

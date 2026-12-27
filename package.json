@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src",
     "lint:fix": "eslint src --fix --cache && pnpm format",
     "lint:strict": "eslint --cache --max-warnings=0 src",
     "typecheck": "tsc --noEmit --incremental false",
@@ -33,6 +33,7 @@
     "url-metadata": "6.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@fairdataihub/config": "2.2.3",
     "@tailwindcss/forms": "0.5.11",
     "@tailwindcss/postcss": "4.3.5",
@@ -41,6 +42,7 @@
     "@types/jest": "^30.0.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
+    "@typescript/native": "npm:typescript@7.0.2",
     "@typescript-eslint/eslint-plugin": "8.75.0",
     "@typescript-eslint/parser": "8.75.0",
     "eslint": "10.17.0",
@@ -54,6 +56,6 @@
     "standard-version": "9.5.0",
     "tailwindcss": "4.3.5",
     "tailwindcss-debug-screens": "3.0.1",
-    "typescript": "7.0.2"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   }
 }

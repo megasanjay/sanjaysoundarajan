@@ -2,8 +2,8 @@ import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
-import Seo from '@/components/Seo';
 import LottieAnimation from '@/components/lotties';
+import Seo from '@/components/Seo';
 
 import heroLottie from '~/lotties/404.json';
 

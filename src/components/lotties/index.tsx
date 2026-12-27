@@ -16,6 +16,8 @@ const LottieAnimation: React.FC<LottieProps> = ({
   const [play, setPlay] = useState(false);
 
   useEffect(() => {
+    // Read on the client only so the server-rendered markup never mismatches
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPlay(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
 

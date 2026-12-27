@@ -182,6 +182,7 @@ export default function Snow() {
       '(prefers-reduced-motion: reduce)',
     ).matches;
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setGroups(reducedMotion ? null : getSeasonGroups(new Date()));
   }, []);
 

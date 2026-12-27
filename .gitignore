@@ -41,3 +41,6 @@ sitemap-*.xml
 
 # TypeScript build info
 tsconfig.tsbuildinfo
+
+# ESLint cache
+.eslintcache

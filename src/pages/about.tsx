@@ -3,8 +3,8 @@ import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
 import Layout from '@/components/layout/Layout';
-import Seo from '@/components/Seo';
 import StyledLink from '@/components/links/StyledLink';
+import Seo from '@/components/Seo';
 
 export default function About() {
   return (

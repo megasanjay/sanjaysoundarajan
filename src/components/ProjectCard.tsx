@@ -11,6 +11,7 @@ export type ProjectType = {
   tech: string[];
   github: string;
   url?: string;
+  productHunt?: string;
 };
 
 type ProjectCardProps = {
@@ -51,6 +52,25 @@ export default function ProjectCard({ project, event }: ProjectCardProps) {
           </div>
 
           <div className="mt-3 flex items-center gap-3 ml-2">
+            {project.productHunt && (
+              <a
+                href={project.productHunt}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center transition-all rounded-sm hover:text-orange-600"
+                data-umami-event={event}
+                aria-label={`${project.title} on Product Hunt (opens in a new tab)`}
+                data-umami-event-type="Product Hunt link"
+                data-umami-event-id={project.id}
+              >
+                <Icon
+                  icon="simple-icons:producthunt"
+                  aria-hidden
+                  width="22"
+                  height="22"
+                />
+              </a>
+            )}
             <a
               href={project.github}
               target="_blank"

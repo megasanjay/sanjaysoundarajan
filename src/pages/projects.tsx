@@ -3,7 +3,6 @@ import Image from 'next/image';
 import * as React from 'react';
 import urlMetadata from 'url-metadata';
 
-import Layout from '@/components/layout/Layout';
 import ProjectCard, { ProjectType } from '@/components/ProjectCard';
 import Seo from '@/components/Seo';
 import TechTooltip from '@/components/techTooltip/techTooltip';
@@ -30,7 +29,7 @@ interface PageProps {
 
 const Projects: React.FC<PageProps> = ({ eeJSON }) => {
   return (
-    <Layout>
+    <>
       <Seo
         title="Projects"
         path="/projects"
@@ -200,7 +199,7 @@ const Projects: React.FC<PageProps> = ({ eeJSON }) => {
           </div>
         </section>
       </main>
-    </Layout>
+    </>
   );
 };
 

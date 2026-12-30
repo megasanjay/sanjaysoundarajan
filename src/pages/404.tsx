@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
-import Layout from '@/components/layout/Layout';
 import LottieAnimation from '@/components/lotties';
 import Seo from '@/components/Seo';
 
@@ -9,7 +8,7 @@ import heroLottie from '~/lotties/404.json';
 
 export default function NotFoundPage() {
   return (
-    <Layout>
+    <>
       <Seo title="Page not found" path="/404" noindex />
 
       <main>
@@ -38,6 +37,6 @@ export default function NotFoundPage() {
           </div>
         </section>
       </main>
-    </Layout>
+    </>
   );
 }

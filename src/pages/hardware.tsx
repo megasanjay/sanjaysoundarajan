@@ -1,7 +1,6 @@
 import { Icon } from '@iconify/react';
 import * as React from 'react';
 
-import Layout from '@/components/layout/Layout';
 import Seo from '@/components/Seo';
 
 type Spec = {
@@ -271,7 +270,7 @@ export default function Hardware() {
   ];
 
   return (
-    <Layout>
+    <>
       <Seo
         title="Hardware"
         path="/hardware"
@@ -315,6 +314,6 @@ export default function Hardware() {
           </div>
         </div>
       </main>
-    </Layout>
+    </>
   );
 }

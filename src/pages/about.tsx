@@ -2,13 +2,12 @@ import { Icon } from '@iconify/react';
 import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
-import Layout from '@/components/layout/Layout';
 import StyledLink from '@/components/links/StyledLink';
 import Seo from '@/components/Seo';
 
 export default function About() {
   return (
-    <Layout>
+    <>
       <Seo
         title="About"
         path="/about"
@@ -128,6 +127,6 @@ export default function About() {
           </div>
         </section>
       </main>
-    </Layout>
+    </>
   );
 }

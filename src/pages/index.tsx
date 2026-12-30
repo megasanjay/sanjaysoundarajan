@@ -2,14 +2,13 @@ import { Icon } from '@iconify/react';
 import * as React from 'react';
 
 import StyledButton from '@/components/buttons/StyledButton';
-import Layout from '@/components/layout/Layout';
 import LottieAnimation from '@/components/lotties';
 import Seo from '@/components/Seo';
 
 import heroLottie from '~/lotties/hi.json';
 export default function Home() {
   return (
-    <Layout>
+    <>
       <Seo path="/" />
 
       <main className="h-[calc(100vh-56px)] flex items-center">
@@ -75,6 +74,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-    </Layout>
+    </>
   );
 }

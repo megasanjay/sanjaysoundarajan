@@ -1,6 +1,5 @@
 import * as React from 'react';
 
-import Layout from '@/components/layout/Layout';
 import ProjectCard, { ProjectType } from '@/components/ProjectCard';
 import Seo from '@/components/Seo';
 
@@ -8,7 +7,7 @@ import gamesJSON from '~/data/games.json';
 
 const Games: React.FC = () => {
   return (
-    <Layout>
+    <>
       <Seo
         title="Games"
         path="/games"
@@ -35,7 +34,7 @@ const Games: React.FC = () => {
           </div>
         </section>
       </main>
-    </Layout>
+    </>
   );
 };
 

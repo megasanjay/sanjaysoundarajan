@@ -9,6 +9,8 @@ import { useEffect } from 'react';
 import '@/styles/globals.css';
 import 'react-tippy/dist/tippy.css';
 
+import Layout from '@/components/layout/Layout';
+
 // Next has no metrics for the two Atkinson fonts below, so it can't generate
 // size-matched fallbacks. Naming the fallbacks stops it trying and warning
 
@@ -84,7 +86,11 @@ I'm a developer who loves building cool stuff.
     <div
       className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable} h-full font-sans`}
     >
-      <Component {...pageProps} />
+      {/* Outside the page, so the background, snow and cat stay mounted when
+          navigating */}
+      <Layout>
+        <Component {...pageProps} />
+      </Layout>
     </div>
   );
 }

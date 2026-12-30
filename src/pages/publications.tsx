@@ -13,7 +13,6 @@ type publicationType = {
 };
 
 import StyledButton from '@/components/buttons/StyledButton';
-import Layout from '@/components/layout/Layout';
 import StyledLink from '@/components/links/StyledLink';
 import Seo from '@/components/Seo';
 
@@ -76,7 +75,7 @@ const profiles = [
 
 export default function Publications() {
   return (
-    <Layout>
+    <>
       <Seo
         title="Publications"
         path="/publications"
@@ -214,6 +213,6 @@ export default function Publications() {
           </ol>
         </section>
       </main>
-    </Layout>
+    </>
   );
 }
